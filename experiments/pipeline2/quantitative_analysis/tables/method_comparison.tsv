@@ -1,9 +1,0 @@
-Day	Method	UP	DOWN	Total
-d11	adjusted_strict	931	160	1091
-d11	adjusted_inclusive	931	160	1091
-d11	raw_strict	1781	806	2587
-d11	raw_inclusive	1781	806	2587
-d33	adjusted_strict	1823	208	2031
-d33	adjusted_inclusive	1823	208	2031
-d33	raw_strict	3148	623	3771
-d33	raw_inclusive	3148	623	3771
