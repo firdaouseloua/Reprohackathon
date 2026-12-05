@@ -31,7 +31,7 @@ res_d33 <- results(dds, contrast = c("group", "In_d33", "WT_d33"))
 deg <- function(infected, control) {
   r <- as.data.frame(results(dds, contrast = c("group", infected, control)))
   r$transcript <- rownames(r)
-  r[!is.na(r$padj) & r$padj < 0.05 & abs(r$log2FoldChange) > 1.5, ]
+  r[!is.na(r$padj) & r$padj < 0.05 & abs(r$log2FoldChange) >= 1.5, ]
 }
 
 ## article : pval < 0.05 et |log2FC| >= 1.5
