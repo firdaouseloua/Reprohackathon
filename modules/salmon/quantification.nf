@@ -23,7 +23,6 @@ process QUANTIFICATION {
         -p ${task.cpus} \\
         --gcBias \\
         --seqBias \\
-        --numBootstraps 30 \\
         --validateMappings \\
         -o ${new_name}_quant
 

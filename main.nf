@@ -12,6 +12,7 @@ include { REF_GENOME_AUREUS } from './modules/ref_genome_aureus'
 include { BOWTIE_INDEX } from './modules/bowtie/bowtie_index'
 include { BOWTIE_ALIGN } from './modules/bowtie/bowtie_align'
 include { FEATURECOUNT } from './modules/subread/featureCount'
+include { RUN_DESEQ2 } from './modules/deseq2/deseq2'
 
 workflow {
 
@@ -47,15 +48,17 @@ workflow {
 
         FASTQ(metadata)
         FASTQC(FASTQ.out.fastq)
-
-        TRIMMOMATIC(FASTQ.out.fastq)
-        FASTQC_TRIMMED(TRIMMOMATIC.out.trimmed_reads)
+        //TRIMMOMATIC(FASTQ.out.fastq)
+        //FASTQC_TRIMMED(TRIMMOMATIC.out.trimmed_reads)
         // Same Ensembl release for both reference files
         REF_GENOME_MOUSE()
         // Build the index once for all samples
         SALMON_INDEX(REF_GENOME_MOUSE.out.gentrome, REF_GENOME_MOUSE.out.decoy)
 
         QUANTIFICATION(FASTQ.out.fastq, SALMON_INDEX.out.index)
+        r_script_ch = channel.fromPath("${projectDir}/modules/deseq2/deseq2.R", checkIfExists: true)
+        quant_ch    = QUANTIFICATION.out.quant_file.map { meta, sf -> sf }.collect()
+        RUN_DESEQ2(r_script_ch, quant_ch)
 
     } else {
         error "Unknown study accession: ${params.study_accession}"
