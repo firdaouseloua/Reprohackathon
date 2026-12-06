@@ -1,5 +1,6 @@
 include { BUILD_TX2GENE } from './modules/tx2gene/build_tx2gene'
-include { REF_GENOME_MOUSE } from './modules/ref_genome_mouse'
+include { DOWNLOAD_TRANSCRIPTOME } from './modules/download_transcriptome'
+include { DOWNLOAD_MOUSE_ANNOTATION } from './modules/download_mouse_annotation'
 include { SALMON_INDEX } from './modules/salmon/salmon_index'
 include { QUANTIFICATION } from './modules/salmon/quantification'
 include { FASTQ } from './modules/fastq-dl/fastq'
@@ -48,14 +49,36 @@ workflow {
         FASTQ(metadata)
         FASTQC(FASTQ.out.fastq)
 
-        TRIMMOMATIC(FASTQ.out.fastq)
-        FASTQC_TRIMMED(TRIMMOMATIC.out.trimmed_reads)
-        // Same Ensembl release for both reference files
-        REF_GENOME_MOUSE()
-        // Build the index once for all samples
-        SALMON_INDEX(REF_GENOME_MOUSE.out.gentrome, REF_GENOME_MOUSE.out.decoy)
+        DOWNLOAD_TRANSCRIPTOME()
+        DOWNLOAD_MOUSE_ANNOTATION()
 
-        QUANTIFICATION(TRIMMOMATIC.out.trimmed_reads, SALMON_INDEX.out.index)
+        SALMON_INDEX(
+            DOWNLOAD_TRANSCRIPTOME.out.transcriptome
+        )
+
+        BUILD_TX2GENE(
+            DOWNLOAD_MOUSE_ANNOTATION.out.annotation,
+            DOWNLOAD_TRANSCRIPTOME.out.transcriptome,
+            file("${projectDir}/modules/tx2gene/build_tx2gene.py")
+        )
+
+        // The deposited read counts match the paper's clean reads
+        if (!params.audit_only.toString().toBoolean()) {
+
+            if (params.skip_trimming.toString().toBoolean()) {
+                reads_for_salmon = FASTQ.out.fastq
+            } else {
+                TRIMMOMATIC(FASTQ.out.fastq)
+                FASTQC_TRIMMED(TRIMMOMATIC.out.trimmed_reads)
+                reads_for_salmon = TRIMMOMATIC.out.trimmed_reads
+            }
+
+            QUANTIFICATION(
+                reads_for_salmon,
+                SALMON_INDEX.out.index.first()
+            )
+        }
+
 
     } else {
         error "Unknown study accession: ${params.study_accession}"
