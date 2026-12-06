@@ -2,8 +2,6 @@ library(DESeq2) ###### Ajouter la version 1.16
 library(tximport)
 library(VennDiagram)
 
-options(bitmapType = "cairo")  
-
 files <- list.files("quantification", pattern = "_quant\\.sf$", full.names = TRUE)
 names(files) <- substr(basename(files), 1, regexpr("_post", basename(files)) - 1)
 
@@ -25,7 +23,7 @@ print(table(group))   # attendu : 3 par groupe
 
 dds0 <- DESeqDataSetFromTximport(txi, coldata, design = ~ group)
 
-#Modèle GLOBAL (un seul DESeq sur les 12 échantillons) 
+# ---- A : modèle GLOBAL (un seul DESeq sur les 12 échantillons) ----
 dds <- DESeq(dds0)
 
 res_d11 <- results(dds, contrast = c("group", "In_d11", "WT_d11"))
@@ -59,7 +57,8 @@ print(sapply(sets, length))
 ### avoir similaire évidemment, pas besoin de exact
 
 
-# Modèle séparé par le temps (6 échantillons chacun)
+# ---- B : fits SÉPARÉS par temps (6 échantillons chacun) ----
+# même seuils que deg() ; seul le modèle change
 deg_sep <- function(infected, control) {
   d <- dds0[, dds0$group %in% c(infected, control)]
   d$group <- droplevels(d$group)
@@ -80,7 +79,7 @@ sets_sep <- list(
 print(sapply(sets_sep, length))
 
 
-# comparaison au papier
+# ---- comparaison au papier ----
 paper <- c(Acute_upregulated = 789, Chronic_downregulated = 173,
            Acute_downregulated = 147, Chronic_upregulated = 1908)
 cmp <- data.frame(
@@ -94,6 +93,7 @@ print(cmp)
 cat("Erreur absolue moyenne (%) - global :", round(mean(abs(cmp$err_global_pct)), 1),
     "| séparé :", round(mean(abs(cmp$err_separe_pct)), 1), "\n")
 
+# recouvrements entre temps (papier : 618 up, 6 down)
 ov <- function(s) c(shared_up   = length(intersect(s$Acute_upregulated,   s$Chronic_upregulated)),
                     shared_down = length(intersect(s$Acute_downregulated, s$Chronic_downregulated)))
 print(rbind(papier = c(shared_up = 618, shared_down = 6), global = ov(sets), separe = ov(sets_sep)))
@@ -102,23 +102,18 @@ print(rbind(papier = c(shared_up = 618, shared_down = 6), global = ov(sets), sep
 futile.logger::flog.threshold(futile.logger::ERROR, name = "VennDiagramLogger")
 
 venn_fig <- function(x, filename) {
-  grob <- venn.diagram(
+  venn.diagram(
     x = x,
-    filename = NULL,             # on récupère le dessin au lieu d'écrire un PNG
-    category.names = names(x),
+    filename = filename,
+    imagetype = "png",
     col = rep("#000000", 4),
     fill = c("#b3e2ff", "#b1ffc5", "#f4ffb1", "#ffb2b2"),
     alpha = 0.7,
-    print.mode = "raw",
-    cex = 2,
-    fontfamily = "sans",
-    cat.cex = 1.5,
-    cat.fontfamily = "sans"
+    height = 2500,
+    width = 3500,
+    resolution = 300
   )
-  pdf(filename, width = 14, height = 10)
-  grid::grid.draw(grob)
-  invisible(dev.off())
 }
 
-venn_fig(sets,     "Venn_Fig2B_global.pdf")
-venn_fig(sets_sep, "Venn_Fig2B_separe.pdf")
+venn_fig(sets,     "Venn_Fig2B_global.png")
+venn_fig(sets_sep, "Venn_Fig2B_separe.png")

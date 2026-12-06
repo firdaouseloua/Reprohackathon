@@ -9,10 +9,15 @@ RUN micromamba install -y -n base -c conda-forge -c bioconda \
     r-ggrepel \
     bioconductor-rtracklayer \
     r-venndiagram \
+    cairo \
+    fontconfig \
+    font-ttf-dejavu-sans-mono \
     && micromamba clean --all --yes
 
 USER root
 RUN apt-get update && apt-get install -y --no-install-recommends procps \
+    fontconfig fonts-dejavu-core libcairo2 \
+    && fc-cache -f \
     && rm -rf /var/lib/apt/lists/*
 USER $MAMBA_USER
 
