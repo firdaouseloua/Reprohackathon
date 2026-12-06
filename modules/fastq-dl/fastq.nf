@@ -3,7 +3,7 @@ process FASTQ {
     container 'ottarein/fastq-dl'
     cpus 1
     maxForks 3      
-    time '35m'          
+    time '1h'          
     errorStrategy 'retry'
     maxRetries 3
 
@@ -32,5 +32,13 @@ process FASTQ {
             mv "${accession}_R2.fastq.gz" "${name}_2.fastq.gz"
         fi
     fi
+
+    for f in ${name}*.fastq.gz; do
+        [ -s "\$f" ] || { echo "Empty or missing file: \$f" >&2; exit 1; }
+    done
+    if [ "${is_paired}" == "true" ]; then
+        [ -s "${name}_1.fastq.gz" ] && [ -s "${name}_2.fastq.gz" ] || { echo "Missing mate" >&2; exit 1; }
+    fi
+
     """
 }
