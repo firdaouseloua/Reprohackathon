@@ -1,0 +1,13 @@
+config	d11_up	d11_down	d33_up	d33_down	shared_up	shared_down	targets_achieved	mean_error	max_error
+original_offset__alpha_005	786	142	1918	172	615	5	4	3.6726	16.6667
+original_offset__alpha_01	783	141	1918	172	614	5	4	3.8764	16.6667
+lengthScaledTPM__alpha_01	793	149	1910	167	618	5	3	3.6845	16.6667
+original_no_offset__alpha_01	795	150	1909	169	620	5	3	3.6927	16.6667
+original_no_offset__alpha_005	795	150	1909	169	620	5	3	3.6927	16.6667
+lengthScaledTPM__alpha_005	796	150	1910	167	619	5	3	3.8883	16.6667
+scaledTPM__alpha_01	808	197	2080	259	561	4	0	22.9507	49.711
+lengthScaledTPM__no_independent_filtering	756	130	1807	139	590	3	0	15.8708	50
+original_no_offset__no_independent_filtering	759	130	1806	137	593	3	0	15.9279	50
+original_offset__no_independent_filtering	751	125	1810	139	589	3	0	16.544	50
+scaledTPM__alpha_005	808	197	2084	262	561	4	0	23.2746	51.4451
+scaledTPM__no_independent_filtering	769	172	1994	234	539	1	0	25.9043	83.3333

@@ -1,0 +1,13 @@
+method	category	paper	observed	relative_error	within_1pct
+global_baseline	d11_up	789	931	17.9975	FALSE
+global_baseline	d11_down	147	160	8.8435	FALSE
+global_baseline	d33_up	1908	1823	4.4549	FALSE
+global_baseline	d33_down	173	208	20.2312	FALSE
+global_baseline	shared_up	618	755	22.1683	FALSE
+global_baseline	shared_down	6	14	133.3333	FALSE
+separate_models	d11_up	789	783	0.7605	TRUE
+separate_models	d11_down	147	141	4.0816	FALSE
+separate_models	d33_up	1908	1918	0.5241	TRUE
+separate_models	d33_down	173	172	0.578	TRUE
+separate_models	shared_up	618	614	0.6472	TRUE
+separate_models	shared_down	6	5	16.6667	FALSE

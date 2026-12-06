@@ -1,0 +1,9 @@
+experiment	directory	method	Jaccard_pct	count_error_pct
+EXP04 - Original environment	historical	no_offset	98.4646108709267	0.464037122969838
+EXP05 - Historical environment	bioc310	no_offset	98.4515492199341	0.430891614186278
+EXP05 - Length offset	bioc310	offset	95.1273362353603	0.629764666887637
+EXP09 - Keep duplicates	keepduplicates	no_offset	92.8176479315196	1.09380178985747
+EXP11 - Beta prior	shrinkage	betaPrior	42.9780001950348	38.7470997679814
+EXP11 - Normal shrinkage	shrinkage	normal_shrinkage	23.4650542809222	61.3191912495857
+EXP12 - Total count filter	prefiltering	total10	85.5057796684401	3.7122969837587
+EXP12 - Replicate filter	prefiltering	replicate10	78.4200401352805	10.3413987404707
