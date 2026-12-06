@@ -39,7 +39,7 @@ workflow {
         //FASTQC_TRIMMED(CUTADAPT.out.trimmed_reads)
         // Avoid huge intermediate SAM files
         BOWTIE_ALIGN(BOWTIE_INDEX.out.index_dir, 
-                     CUTADAPT.out.trimmed_reads)
+                     FASTQ.out.fastq)
 
         FEATURECOUNT(REF_GENOME_AUREUS.out.annotation,
                      BOWTIE_ALIGN.out.bam)
