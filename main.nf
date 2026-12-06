@@ -39,7 +39,7 @@ workflow {
         //FASTQC_TRIMMED(CUTADAPT.out.trimmed_reads)
         // Avoid huge intermediate SAM files
         BOWTIE_ALIGN(BOWTIE_INDEX.out.index_dir, 
-                     CUTADAPT.out.trimmed_reads)
+                     FASTQ.out.fastq)
 
         FEATURECOUNT(REF_GENOME_AUREUS.out.annotation,
                      BOWTIE_ALIGN.out.bam)
@@ -58,7 +58,7 @@ workflow {
         r_script_ch = channel.fromPath("${projectDir}/modules/deseq2/deseq2.R", checkIfExists: true)
         quant_ch    = QUANTIFICATION.out.quant_file.map { meta, sf -> sf }.collect()
         RUN_DESEQ2(r_script_ch, quant_ch)
-        
+
     } else {
         error "Unknown study accession: ${params.study_accession}"
     }

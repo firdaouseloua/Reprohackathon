@@ -9,7 +9,8 @@ process RUN_DESEQ2 {
     output:
     path 'DET_d11.tsv'
     path 'DET_d33.tsv'
-    path 'Venn_Fig2B.png'
+    path 'Venn_Fig2B_global.png'   
+    path 'Venn_Fig2B_separe.png'
 
     script:
     """

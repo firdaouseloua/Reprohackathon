@@ -91,8 +91,35 @@ ggsave(
 #plotMA(plot1, main = "Translation-related genes", ylim = c(-6, 5), xlim = c(0.1, 20))
 #dev.off()
 
+
+plot2 <- res[, c("baseMean", "log2FoldChange", "significant")]
+plot2 <- plot2[plot2$baseMean > 0, ]
+
+lim <- 4.17
+plot2$shape <- ifelse(plot2$log2FoldChange >  lim, "up",
+                      ifelse(plot2$log2FoldChange < -lim, "down", "in"))
+plot2$lfc   <- pmax(pmin(plot2$log2FoldChange, lim), -lim)
+
+p2 <- ggplot(plot2, aes(x = log10(baseMean), y = lfc,
+                        color = significant, fill = significant, shape = shape)) +
+  geom_point(alpha = 0.5, size = 1) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey40") +
+  scale_color_manual(values = c("FALSE" = "black", "TRUE" = "red")) +
+  scale_fill_manual(values  = c("FALSE" = "black", "TRUE" = "red")) +
+  scale_shape_manual(values = c("in" = 16, "up" = 17, "down" = 25)) +
+  scale_x_continuous(breaks = c(0, 2, 4), labels = expression(10^0, 10^2, 10^4)) +
+  scale_y_continuous(breaks = seq(-4, 4, 2)) +
+  coord_cartesian(xlim = c(-1.26, 5.97), ylim = c(-4.38, 4.38), expand = FALSE) +
+  labs(x = "Mean of normalized counts",
+       y = expression(log[2]~fold~change)) +
+  theme(legend.position = "none")
+
+ggsave("MAplot_all_adapted.png", p2, width = 7, height = 5.6, dpi = 300)
+
+
 plot2 <- res[,c("baseMean","log2FoldChange","significant")]
 plot2
+
 p2 <- ggplot(plot2, aes(x = log10(baseMean), y = log2FoldChange, color = significant)) +
   geom_point(alpha = 0.5, size = 1) +
   geom_hline(yintercept = 0, linetype = "dashed", color = "black", size = 1) +
@@ -113,3 +140,46 @@ ggsave(
 #png(file.path("MAplot_all.png"), width = 1800, height = 1400, res = 250)
 #plotMA(res, main = "All genes", ylim = c(-4, 4))
 #dev.off()
+
+paper <- read.delim("GSE139659_IPvsctrl.complete.xls",
+                    header = TRUE, sep = "\t",
+                    quote = "", comment.char = "", fill = TRUE,
+                    stringsAsFactors = FALSE, check.names = FALSE)
+colnames(paper)                         # vérifier les colonnes
+stopifnot(!any(duplicated(paper$Name)))
+rownames(paper) <- paper$Name
+
+# --- Identifiants cohérents côté res
+rownames(res) <- sub("^gene-", "", rownames(res))
+
+# --- Garder dans res uniquement les gènes du papier
+res_paper <- res[rownames(res) %in% rownames(paper), ]
+cat("Gènes dans le papier :", nrow(paper), "\n")
+cat("Gènes conservés dans res :", nrow(res_paper), "\n")
+cat("Gènes du papier absents de res :", sum(!rownames(paper) %in% rownames(res)), "\n")
+
+# --- Gènes communs (même ordre des deux côtés)
+common <- intersect(rownames(res_paper), rownames(paper))
+length(common)
+
+# --- Corrélation des log2FC
+cor(res_paper[common, "log2FoldChange"], paper[common, "log2FoldChange"],
+    method = "spearman", use = "complete.obs")
+
+# --- Recouvrement des DEG
+mine   <- rownames(res_paper)[res_paper$significant]
+theirs <- rownames(paper)[!is.na(paper$padj) & paper$padj < 0.05]
+cat("Mes DEG :", length(mine), "| DEG papier :", length(theirs), "\n")
+
+# --- Concordance de direction sur les DEG communs
+both <- intersect(mine, theirs)
+mean(sign(res_paper[both, "log2FoldChange"]) == sign(paper[both, "log2FoldChange"]))
+
+# --- Nuage de comparaison
+df <- data.frame(mine  = res_paper[common, "log2FoldChange"],
+                 paper = paper[common, "log2FoldChange"])
+ggplot(df, aes(paper, mine)) +
+  geom_point(alpha = .4) +
+  geom_abline(linetype = "dashed") +
+  labs(x = "log2FC (papier)", y = "log2FC (ma reproduction)") +
+  theme_classic()
