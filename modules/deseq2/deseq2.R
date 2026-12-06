@@ -102,24 +102,23 @@ print(rbind(papier = c(shared_up = 618, shared_down = 6), global = ov(sets), sep
 futile.logger::flog.threshold(futile.logger::ERROR, name = "VennDiagramLogger")
 
 venn_fig <- function(x, filename) {
-  venn.diagram(
+  grob <- venn.diagram(
     x = x,
-    filename = filename,
-    imagetype = "png",
+    filename = NULL,             # on récupère le dessin au lieu d'écrire un PNG
     category.names = names(x),
     col = rep("#000000", 4),
     fill = c("#b3e2ff", "#b1ffc5", "#f4ffb1", "#ffb2b2"),
     alpha = 0.7,
-    print.mode = "raw",       
-    cex = 2,                  
-    fontfamily = "sans",      
-    cat.cex = 1.5,            
-    cat.fontfamily = "sans",  
-    height = 2500,
-    width = 3500,
-    resolution = 300
+    print.mode = "raw",
+    cex = 2,
+    fontfamily = "sans",
+    cat.cex = 1.5,
+    cat.fontfamily = "sans"
   )
+  pdf(filename, width = 14, height = 10)
+  grid::grid.draw(grob)
+  invisible(dev.off())
 }
 
-venn_fig(sets,     "Venn_Fig2B_global.png")
-venn_fig(sets_sep, "Venn_Fig2B_separe.png")
+venn_fig(sets,     "Venn_Fig2B_global.pdf")
+venn_fig(sets_sep, "Venn_Fig2B_separe.pdf")
