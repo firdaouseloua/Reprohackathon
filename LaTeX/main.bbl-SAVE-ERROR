@@ -1,0 +1,220 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global}
+    \entry{pier2024excessive}{online}{}
+      \name{author}{2}{}{%
+        {{hash=a6a1b62b692563f10ea39cfea03bde8d}{%
+           family={Pier},
+           familyi={P\bibinitperiod},
+           given={Benoît},
+           giveni={B\bibinitperiod}}}%
+        {{hash=b1d6926babb0baaf7da478b412d14d9b}{%
+           family={Romary},
+           familyi={R\bibinitperiod},
+           given={Laurent},
+           giveni={L\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Ouvrir la Science}%
+      }
+      \strng{namehash}{b466325f6fc76a3a876e958cd1b7ea19}
+      \strng{fullhash}{b466325f6fc76a3a876e958cd1b7ea19}
+      \strng{bibnamehash}{b466325f6fc76a3a876e958cd1b7ea19}
+      \strng{authorbibnamehash}{b466325f6fc76a3a876e958cd1b7ea19}
+      \strng{authornamehash}{b466325f6fc76a3a876e958cd1b7ea19}
+      \strng{authorfullhash}{b466325f6fc76a3a876e958cd1b7ea19}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{21}
+      \field{langid}{english}
+      \field{month}{10}
+      \field{title}{Excessive growth in the number of scientific publications}
+      \field{urlday}{6}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2024}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.ouvrirlascience.fr/excessive-growth-in-the-number-of-scientific-publications/
+      \endverb
+      \verb{url}
+      \verb https://www.ouvrirlascience.fr/excessive-growth-in-the-number-of-scientific-publications/
+      \endverb
+    \endentry
+    \entry{Peyrusson2020}{article}{}
+      \name{author}{9}{}{%
+        {{hash=9cefb291bd314406b3c5e87d29529ac6}{%
+           family={Peyrusson},
+           familyi={P\bibinitperiod},
+           given={Frédéric},
+           giveni={F\bibinitperiod}}}%
+        {{hash=7f479e660f0064b44685dd7499163446}{%
+           family={Varet},
+           familyi={V\bibinitperiod},
+           given={Hugo},
+           giveni={H\bibinitperiod}}}%
+        {{hash=8c28f07e41b75c2e5d36fe8727327826}{%
+           family={Nguyen},
+           familyi={N\bibinitperiod},
+           given={Tiep\bibnamedelima Khac},
+           giveni={T\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=baf5a5a2dc1a57797812ee966d24f516}{%
+           family={Legendre},
+           familyi={L\bibinitperiod},
+           given={Rachel},
+           giveni={R\bibinitperiod}}}%
+        {{hash=c8e4afa799154fe3ac7a1972cf7fbb17}{%
+           family={Sismeiro},
+           familyi={S\bibinitperiod},
+           given={Odile},
+           giveni={O\bibinitperiod}}}%
+        {{hash=d5ee82b66eb564cae1b1d529dbf27dba}{%
+           family={Coppée},
+           familyi={C\bibinitperiod},
+           given={Jean-Yves},
+           giveni={J\bibinithyphendelim Y\bibinitperiod}}}%
+        {{hash=c7dfb4766f8853c50d08eab066538a76}{%
+           family={Wolz},
+           familyi={W\bibinitperiod},
+           given={Christiane},
+           giveni={C\bibinitperiod}}}%
+        {{hash=b3121efc5abd09838cceec88044f8c65}{%
+           family={Tenson},
+           familyi={T\bibinitperiod},
+           given={Tanel},
+           giveni={T\bibinitperiod}}}%
+        {{hash=955b7b6c746bda3c03230d174ccbfa94}{%
+           family={Van\bibnamedelima Bambeke},
+           familyi={V\bibinitperiod\bibinitdelim B\bibinitperiod},
+           given={Françoise},
+           giveni={F\bibinitperiod}}}%
+      }
+      \strng{namehash}{87af1dc6516c43f4a48340bd14ab241a}
+      \strng{fullhash}{a5cb8ea31e477da20903255861f8f567}
+      \strng{bibnamehash}{87af1dc6516c43f4a48340bd14ab241a}
+      \strng{authorbibnamehash}{87af1dc6516c43f4a48340bd14ab241a}
+      \strng{authornamehash}{87af1dc6516c43f4a48340bd14ab241a}
+      \strng{authorfullhash}{a5cb8ea31e477da20903255861f8f567}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{4}
+      \field{issn}{2041-1723}
+      \field{journaltitle}{Nature Communications}
+      \field{month}{5}
+      \field{number}{1}
+      \field{title}{Intracellular \textit{Staphylococcus aureus} persisters upon antibiotic exposure}
+      \field{volume}{11}
+      \field{year}{2020}
+      \field{dateera}{ce}
+      \field{pages}{2200}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1038/s41467-020-15966-7
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org
+      \endverb
+      \verb{url}
+      \verb https://doi.org
+      \endverb
+    \endentry
+    \entry{hu2020transcriptomic}{article}{}
+      \name{author}{8}{}{%
+        {{hash=c80b5db1d93d783f585e30bdd6aef6fc}{%
+           family={Hu},
+           familyi={H\bibinitperiod},
+           given={Rui-Si},
+           giveni={R\bibinithyphendelim S\bibinitperiod}}}%
+        {{hash=2f1c1eb8ddffdefe801ac9c1f2f10a7c}{%
+           family={He},
+           familyi={H\bibinitperiod},
+           given={Jun-Jun},
+           giveni={J\bibinithyphendelim J\bibinitperiod}}}%
+        {{hash=3a876948355627caf493fa03e17a5d1c}{%
+           family={Elsheikha},
+           familyi={E\bibinitperiod},
+           given={Hany\bibnamedelima M.},
+           giveni={H\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=5b8954c35dd19adb884bc06dc4c6fd71}{%
+           family={Zou},
+           familyi={Z\bibinitperiod},
+           given={Yang},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=0e60ea36690ae1995661e4aacf4b433b}{%
+           family={Ehsan},
+           familyi={E\bibinitperiod},
+           given={Muhammad},
+           giveni={M\bibinitperiod}}}%
+        {{hash=0a3d944c2a0315f754d7084c721f9df1}{%
+           family={Ma},
+           familyi={M\bibinitperiod},
+           given={Qiao-Ni},
+           giveni={Q\bibinithyphendelim N\bibinitperiod}}}%
+        {{hash=fa3e34e270f6ebba666356ae04e654ef}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Xing-Quan},
+           giveni={X\bibinithyphendelim Q\bibinitperiod}}}%
+        {{hash=10fe23c4215bfda9b2274a9ab94674e4}{%
+           family={Cong},
+           familyi={C\bibinitperiod},
+           given={Wei},
+           giveni={W\bibinitperiod}}}%
+      }
+      \strng{namehash}{10f9d431b7abd7d995107defcafc3451}
+      \strng{fullhash}{9fcba00da612bc34ec4aca762e03ec3e}
+      \strng{bibnamehash}{10f9d431b7abd7d995107defcafc3451}
+      \strng{authorbibnamehash}{10f9d431b7abd7d995107defcafc3451}
+      \strng{authornamehash}{10f9d431b7abd7d995107defcafc3451}
+      \strng{authorfullhash}{9fcba00da612bc34ec4aca762e03ec3e}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{19}
+      \field{eid}{570903}
+      \field{journaltitle}{Frontiers in Microbiology}
+      \field{month}{10}
+      \field{title}{Transcriptomic Profiling of Mouse Brain During Acute and Chronic Infections by \textit{Toxoplasma gondii} Oocysts}
+      \field{volume}{11}
+      \field{year}{2020}
+      \field{dateera}{ce}
+      \verb{doi}
+      \verb 10.3389/fmicb.2020.570903
+      \endverb
+      \verb{urlraw}
+      \verb https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2020.570903/full
+      \endverb
+      \verb{url}
+      \verb https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2020.570903/full
+      \endverb
+    \endentry
+  \enddatalist
+  \missing{hu}
+  \missing{pey}
+\endrefsection
+\endinput
+

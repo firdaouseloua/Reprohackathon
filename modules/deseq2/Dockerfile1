@@ -7,13 +7,14 @@ RUN micromamba install -y -n base -c conda-forge -c bioconda \
     bioconductor-deseq2=1.16.1 \
     r-ggplot2 \
     r-ggrepel \
+    r-rjson \
     bioconductor-rtracklayer \
     r-venndiagram \
     cairo \
     fontconfig \
     font-ttf-dejavu-sans-mono \
     && micromamba clean --all --yes
-
+    
 USER root
 RUN apt-get update && apt-get install -y --no-install-recommends procps \
     fontconfig fonts-dejavu-core libcairo2 \

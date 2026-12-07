@@ -13,6 +13,7 @@ include { BOWTIE_INDEX } from './modules/bowtie/bowtie_index'
 include { BOWTIE_ALIGN } from './modules/bowtie/bowtie_align'
 include { FEATURECOUNT } from './modules/subread/featureCount'
 include { RUN_DESEQ2 } from './modules/deseq2/deseq2'
+include { RUN_DESEQ1 } from './modules/deseq2/deseq1'
 
 workflow {
 
@@ -43,6 +44,13 @@ workflow {
 
         FEATURECOUNT(REF_GENOME_AUREUS.out.annotation,
                      BOWTIE_ALIGN.out.bam)
+
+        def r_script   = file("${projectDir}/modules/deseq2/deseq1.R", checkIfExists: true)
+        def counts     = FEATURECOUNT.out.count_file.collect()
+        def references = REF_GENOME_AUREUS.out.annotation.mix(REF_GENOME_AUREUS.out.kegg).collect()
+        def paper_gz   = file(params.paper_url)
+
+        RUN_DESEQ1(r_script, counts, references, paper_gz)
 
     } else if (params.study_accession == 'PRJNA483261') {
 

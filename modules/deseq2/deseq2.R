@@ -32,7 +32,7 @@ res_d33 <- results(dds, contrast = c("group", "In_d33", "WT_d33"))
 
 # DETs
 deg <- function(infected, control) {
-  r <- as.data.frame(results(dds, contrast = c("group", infected, control)))
+  r <- as.data.frame(results(dds, contrast = c("group", infected, control), alpha = 0.05))
   r$transcript <- rownames(r)
   r[!is.na(r$padj) & r$padj < 0.05 & abs(r$log2FoldChange) >= 1.5, ]
 }

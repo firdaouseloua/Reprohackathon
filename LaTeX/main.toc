@@ -1,0 +1,17 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{\numberline {1}\textcolor {navy}{Introduction}}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}\textcolor {navy}{Qu'est-ce que la reproductibilité ?}}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}\textcolor {navy}{Articles de l'étude}}{2}{subsection.1.2}%
+\contentsline {subsubsection}{\numberline {1.2.1}Article : Intracellular \textit {Staphylococcus aureus} persisters upon antibiotic exposure \blx@tocontentsinit {0}\cite {Peyrusson2020}}{2}{subsubsection.1.2.1}%
+\contentsline {subsubsection}{\numberline {1.2.2}Article : Transcriptomic Profiling of Mouse Brain During Acute and Chronic Infections by \textit {Toxoplasma gondii} Oocysts \blx@tocontentsinit {0}\cite {hu2020transcriptomic}}{3}{subsubsection.1.2.2}%
+\contentsline {section}{\numberline {2}\textcolor {navy}{Matériels \& Méthodes}}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}\textcolor {navy}{Données}}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}\textcolor {navy}{Outils \& Librairies}}{4}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}\textit {S. aureus}}{4}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}\textit {T. gondii}}{5}{subsubsection.2.2.2}%
+\contentsline {section}{\numberline {3}\textcolor {navy}{Résultats}}{5}{section.3}%
+\contentsline {subsection}{\numberline {3.1}\textcolor {navy}{Sur l'analyse de \textit {S. aureus}}}{5}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}\textcolor {navy}{Sur l'analyse de \textit {T. gondii}}}{7}{subsection.3.2}%
+\contentsline {section}{\numberline {4}\textcolor {navy}{Discussions}}{7}{section.4}%
+\contentsline {section}{\numberline {5}\textcolor {navy}{Conclusion}}{7}{section.5}%
+\contentsline {section}{Bibliographie}{8}{section*.9}%

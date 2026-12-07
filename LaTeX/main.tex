@@ -1,0 +1,329 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=20mm,top=21mm,bottom=20mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{csquotes}
+\usepackage{lmodern,microtype,amsmath,booktabs,tabularx,array,graphicx,xcolor,pgfplots,fancyhdr}
+\rmfamily
+\DeclareFontShape{T1}{lmr}{bx}{sc}{<-> ssub * lmr/m/sc}{}
+\usepackage{subcaption}
+\DeclareCaptionFormat{custom}{%
+    \textbf{#1#2}{\small #3}%
+}
+\captionsetup{format=custom}
+\usepackage[backend=biber, style=numeric, sorting=none]{biblatex}
+\addbibresource{ref.bib}
+\usepackage{float}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal}
+\pgfplotsset{compat=1.18}
+\definecolor{navy}{HTML}{18364A}
+\definecolor{teal}{HTML}{127D80}
+\definecolor{slate}{HTML}{64748B}
+\definecolor{orange}{HTML}{B66A2B}
+\definecolor{pale}{HTML}{EEF5F5}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[L]{\small\textcolor{slate}{REPROHACKATHON: RNA-SEQ}}
+\fancyhead[R]{\small\textcolor{slate}{Rapport d'analyse}}
+\fancyfoot[L]{\small\textcolor{slate}{7 décembre 2026}}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\newcommand{\sect}[1]{\section{\textcolor{navy}{#1}}}
+\newcommand{\subsect}[1]{\subsection{\textcolor{navy}{#1}}}
+\newcommand{\takeaway}[1]{\par\medskip\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{Key finding.} #1}}\par\medskip}
+\newcommand{\figcaption}[1]{\par\smallskip{\small\textcolor{slate}{#1}}\par}
+\pgfplotsset{reportaxis/.style={width=.94\linewidth,height=4.7cm,axis lines=left, tick label style={font=\small},label style={font=\small},legend style={font=\small,draw=none,legend columns=2},ymajorgrids=true,grid style={gray!18},clip=false}}
+\begin{document}
+{\color{teal}\small\bfseries M2 BIBS-IA \enspace | \enspace REPROHACKATHON}\par
+\vspace{5mm}
+{\color{navy}\Huge\bfseries Étude sur la reproductibilité: Analyse de données RNA-seq\par}
+\vspace{3mm}
+{\large Par Eloise Dubois-Delaloge, Franck Pan, Klervi Inizan, Firdaous Elouadi\par}
+\vspace{2mm}
+{\small Code et Documentation disponible sur GitHub : \href{https://github.com/firdaouseloua/Reprohackathon/}{Lien du dépôt}.\par}
+\vspace{5mm}\hrule\vspace{5mm}
+
+\tableofcontents 
+\newpage         
+
+\sect{Introduction}\label{sec:introduction}
+\subsect{Qu'est-ce que la reproductibilité ?}\label{sec:reproductibilité}
+
+\enspace\enspace Au cours des dernières années le nombre de papier publié dans un journal a connu une augmentation fulgurante. 
+En 2022, on comptait une augmentation d'environ $\sim$47\% d'article au total comparé à l'année 2016. Cette hausse
+est observé dans tous les journaux et reflète intrinsèquement une baisse du temps investis dans l'obtention des résultats, 
+sa validation et du peer-reviewing \cite{pier2024excessive}.
+Cela pose la question fondamentale :
+\begin{center}
+    \vspace{1mm}
+    \textit{\large Peut-on reproduire les résultats des articles scientifiques ?}
+    \vspace{1mm}
+\end{center}
+La reproductibilité d'un article se définit par la capacité par une personne quelconque, compte tenue de seulement les 
+informations mise à disposition dans l'article (outils, protocoles, données, etc.), s'il est possible de reproduire les 
+résultats à l'identique ou compte tenu d'une marge d'erreur négligeable que les conclusions qui découlent de son analyse 
+indépendante puissent être les mêmes que celle du papier. \par
+
+Cette problématique est d'autant plus omniprésente dans le domaine de la bio-informatique où les outils suivent un algorithme précis 
+dont les résultats sont généralement détérministe. On s'attendrait à que tous les papiers incluant une analayse bio-informatique 
+puissent être reproduitent fidèlement. Pourtant ceci n'est pas le cas car afin de reproduire à l'exact les résultats, il serait nécessaire 
+d'avoir les mêmes outils, les mêmes données, les mêmes arguments et parfois la version exact. Cependant, ces informations ne sont pas 
+toujours mise à disposition dans les articles ou bien vaguement détaillé qui laisse une ambiguïté sur le protocole exacte utilisé. Et c'est 
+exactement ce problème que l'on souhaite mettre en évidence dans cette étude. Nous souhaitons démontrer l'importance de la reproductibilité 
+en comparant deux instance de reproduction des résultats de deux papiers impliquant l'analyse de données RNA-seq. L'objectif étant d'identifier 
+les limites de la reproductibilité de ces papiers et en comprendre les "\textit{gaps}" (les manques ou les obstacles) qui nous ont empêché de 
+reproduire les résultats. Ceci est aussi un travail de mise en oeuvre de reproductibilité afin que notre propre analyse puisse être fidèlement
+reproductible par une personne tierce.
+
+\subsect{Articles de l'étude}\label{sec:article}
+
+\enspace\enspace Pour cette étude, nous nous sommes procurés deux articles scientifiques effectuant dans leur protocole une analyse de données 
+RNA-seq. L'objectif est de reproduire certains des résultats de ses articles étant donné les informations disponible dans leur manuscrit.
+
+\subsubsection{Article : Intracellular \textit{Staphylococcus aureus} persisters upon antibiotic exposure \texorpdfstring{\cite{Peyrusson2020}}{(Peyrusson et al., 2020)}}
+
+\enspace\enspace Cette article porte sur des bactéries "persistantes" constituent des sous-populations capables d'adopter un état 
+transitoire d'arrêt de croissance et de tolérance face à des concentrations létales d'antibiotiques. Un phénomène phénotypique 
+distinct de la résistance génétique qui favorise les infections chroniques. Chez \textit{Staphylococcus aureus}, 
+la survie à l'intérieur des cellules de l'hôte est reconnue comme un facteur majeur de récidive, ces formes intracellulaires 
+répondant moins bien aux traitements. Pourtant, les mécanismes exacts qui déclenchent et régulent ce passage 
+vers un phénotype persistant au sein des cellules eucaryotes demeurent encore une zone d'ombre. Cette article a pour objectif 
+de caractériser la dynamique de ces formes persistantes intracellulaires de \textit{S. aureus} à l'échelle de la cellule 
+unique lors d'une exposition aux antibiotiques, et d'explorer les facteurs moléculaires et métaboliques sous-jacents 
+pour comprendre l'origine des échecs thérapeutiques.\footnote{Dans la suite de cette étude, on se référera à cette article par : 
+article \textit{S. aureus}.}\par
+
+Dans cet article, les chercheurs identifient 1~477 gènes différentiellement exprimés (DEGs) à partir d'une analyse RNA-seq 
+portant sur 2~967 gènes codants. L'expérience compare deux groupes nommés \textit{intracellular persisters}" et \textit{control}. 
+Chaque groupe est composé de 3 réplicats biologiques indépendants, soit 6 échantillons au total (les noms individuels 
+des réplicats ne sont pas précisés dans l'article). Parmi les 1477 DEGs détectés, on compte 710 gènes surexprimés "\textit{upregulated}" et 
+767 gènes sous-exprimés "\textit{downregulated}" dans le groupe \textit{intracellular persisters} par rapport au groupe \textit{control}. 
+Pour cette article, nous souhaitons reproduire leur pipeline d'analyse RNA-seq afin de retrouvé ces mêmes DEGs, ainsi que deux figures 
+"\textit{Fig. 3c: MA-plot of the genes related to translation}\label{MAplotproteinpaper}" et "\textit{Supplementary Fig. 3: MA-plot of the 
+complete RNA-Seq dataset}" (Figure~\ref{fig:ma_plots_papier}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{A.png}
+    \caption{\textbf{A} MA-plot sur les gènes liés à la traduction (i.e. Fig.~3c). \textbf{B} MA-plot sur tous les gènes (i.e. Sup.~Fig.~3). Ces deux figures sont issues de l'article \textit{S. aureus} \protect\cite{Peyrusson2020} que nous souhaitons reproduire.}
+    \label{fig:ma_plots_papier}
+\end{figure}
+
+\subsubsection{Article : Transcriptomic Profiling of Mouse Brain During Acute and Chronic Infections by \textit{Toxoplasma gondii} Oocysts \texorpdfstring{\cite{hu2020transcriptomic}}{(Hu et al., 2020)}}
+
+\enspace\enspace Cette article porte sur \textit{Toxoplasma gondii} est un parasite protozoaire intracellulaire très répandu et qui infecte environ un tiers de la population 
+mondiale. Ce parasite présente une affinité particulière pour le cerveau, où il persiste durablement sous forme de kystes dormants. Bien que 
+l'infection soit généralement asymptomatique chez les personnes en bonne santé, elle est associée à certains troubles neurologiques 
+chroniques et peut provoquer une encéphalite sévère, voire mortelle, en cas de réactivation chez les patients immunodéprimés. 
+Alors que l'ingestion d'oocystes constitue l'une des principales voies naturelles de contamination, les mécanismes moléculaires 
+par lesquels cette forme du parasite affecte le système nerveux central demeurent encore mal compris. Cette étude a donc pour 
+objectif d'analyser les modifications de l'expression des gènes dans le cerveau de souris lors des phases aiguë et chronique d'une 
+infection par des oocystes de \textit{T. gondii}, afin de mieux cerner les processus à l'origine de la toxoplasmose cérébrale et 
+d'orienter de futures pistes thérapeutiques.\footnote{Dans la suite de cette étude, on se référera à cette article par : 
+article \textit{T. gondii}.}
+
+Dans cet article, les chercheurs identifient 936 et 2~081 transcrits différentiellement exprimés (DETs) lors des phases aiguë et 
+chronique de l'infection cérébrale, respectivement, à partir de leur analyse RNA-seq. L'expérience porte sur douze souris séronégatives 
+réparties aléatoirement en quatre groupes de 3 réplicats biologiques indépendants, soit 12 échantillons au total : deux groupes infectés 
+par des oocystes de \textit{Toxoplasma gondii} analysés à 11 jours post-infection pour la phase aiguë (\textit{T111}, 
+\textit{T112}, \textit{T113}) et à 33 jours pour la phase dîtes chronique (\textit{T331}, \textit{T332}, \textit{T333}), 
+comparés à leurs groupes contrôles respectifs non infectés (\textit{C111}, \textit{C112}, \textit{C113} et \textit{C331}, 
+\textit{C332}, \textit{C333}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{B.png}
+    \caption{Diagramme de Venn des gènes différentiellements exprimés issus de l'article \textit{T. gondii} \protect\cite{hu2020transcriptomic} qu'on souhaite reproduire.}
+    \label{fig:venn_diagramm_papier}
+\end{figure}
+
+Parmi les DETs détectés, on compte en phase aiguë (11~dpi) 789 transcrits surexprimés "\textit{upregulated}" et 147 sous-exprimés 
+"\textit{downregulated}", tandis qu'en phase chronique (33~dpi), on dénombre 1~908 transcrits surexprimés "\textit{upregulated}" 
+et 173 sous-exprimés "\textit{downregulated}" par rapport aux groupes contrôles. La comparaison entre les deux stades montre 
+que 618 transcrits surexprimés sont communs aux phases aiguë et chronique, contre seulement 6 transcrits sous-exprimés partagés. 
+Pour cet article, nous souhaitons reproduire leur pipeline d'analyse RNA-seq afin de retrouver ces mêmes DETs, 
+ainsi que reproduire le diagramme de Venn illustrant le chevauchement des transcrits régulés entre les infections 
+aiguë et chronique "\textit{Fig. 2B: Venn diagram showing the overlap of DETs}" (Figure~\ref{fig:venn_diagramm_papier}).
+
+
+\sect{Matériels \& Méthodes}\label{sec:matériels_méthodes}
+\subsect{Données}\label{sec:données}
+
+Les données de séquençage de l'article \textit{S. aureus} ont été mise à disposition sur le dépôt de 
+"\textit{Gene Expression Omnibus}" (GEO) sous l'accession "GSE139659" ou BioProject "PRJNA586837". 
+Les données de séquençage de l'article \textit{T. gondii} ont été mise à disposition sur le dépôt du 
+"\textit{National Center for Biotechnology Information}" (NCBI) sous l'accession BioProject "PRJNA483261".
+Grâce à ces deux dépôts nous avons pu avoir accès directement aux fichier .FASTQ des deux articles 
+sur lequel nous a pu poursuivre avec notre analyse RNA-seq. 
+
+\subsect{Outils \& Librairies}\label{sec:librairie}
+
+Dans le but de pouvoir reproduire les analyses RNA-seq des articles sélectionnées et de pouvoir effectuer
+des analyses reproductible, nous avons choisis de travailler avec un système de \textit{workflow}. Parmis 
+les plus connus sont Snakemake et Nextflow. Nous avons décidé que pour cette étude, les pipeline d'analyse 
+des deux articles seront implémenté dans un pipeline Nextflow avec pour objectif que ce pipeline soit mise 
+à disposition à quiconque souhaiterait reproduire nos résultats. \par
+
+Les deux articles utilisent des outils différents, parfois avec des versions spécifiés. Ainsi afin de 
+reproduire fidèlement les environnements d'analyse de chaque article, nous avons couplé à l'utilisation 
+de Nextflow, l'utilisation de \textit{container} ou environnement isolé. Tous les environnements ont été 
+produit avec Docker et leur image ont été mise en accès public sur "Docker Hub" sous le pseudonyme "ottarein"
+suivant du nom de l'environnement (et si applicable, sa version, ex. \href{https://hub.docker.com/r/ottarein/deseq2}{ottarein/deseq:1.16.1})
+
+\subsubsection{\textit{S. aureus}}
+
+L'article \textit{S. aureus} décrit tout d'abord l'utilisation de l'outil "cutadapt" dans sa version 1.11 afin de 
+nettoyer et retirer retirer les séquences 
+adaptatrices. Ils filtrent tous les \textit{reads} de longueur inférieur à 25 bases ce qui se traduit dans cutadapt par l'argument \textit{-m 25}. 
+Ils utilisent ensuite l'outil "Bowtie" version 0.12.7 avec les paramètres par défaut afin d'aligner les \textit{reads} au génome de \textit{S. aureus} 
+avec l'indexage de ce même génome au préalable. Le génome \textit{S. aureus} mentionné dans l'article est "CP000253.1" 
+sous le nom de "Genome assembly ASM1342v1 (reference)" dans le dépôt du NCBI. Puis en utilisant l'annotation associé à 
+ce génome, les chercheurs ont utilisé l'outil featureCounts de Subread dans sa version 1.4.6-p3 afin d'obtenir la matrice 
+de comptages bruts par gène, qui a ensuite servi d'entrée pour l'analyse d'expression différentielle avec DESeq2 1.16 sous 
+R (v3.4.1), il est spécifié pour featureCounts l'utilisation des arguments suivant : \textit{-t gene -g ID -s 1}. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{C.png}
+    \caption{Schéma du pipeline de l'article \textit{S. aureuss}}
+    \label{fig:pip1}
+\end{figure}
+
+De plus, il est mentionné dans le papier l'utilisation de la base données "KEGG orthology" sous le code d'organisme 
+identique au génome "CP000253.1" afin d'avoir l'annotation du génome. Dans l'analyse différentiel dans DESeq2, l'identification 
+des DEGs utilise le seuil de $padj < 0.05$ afin d'évaluer un gène comment différentiellement exprimé. \par
+
+Notre pipeline suit exactement cette même méthode (Figure \ref{fig:pip1}) décrite dans l'article avec ses arguments et seuil. 
+Notre pipeline contient en plus la récupération automatique des fichiers .FASTQ sur le dépôt d'accession "PRJNA586837". 
+Cette étape est effectué par l'outil fastq-dl dans sa dernière version disponible v4.0.1, l'outil permet à la fois pour 
+notre pipeline Nextflow de pouvoir récupérer les métadonnées de nos échantillons en plus des fichiers .FASTQ~. 
+Nous effectuons contrôle qualité avec l'outil fastQC (v0.12.1). Nous utilisons aussi l'outils samtools (v1.21) afin de récupérer 
+en sortie de bowtie, l'alignement, afin de le transformer directement en fichier .BAM~. Pour la visualisation de notre analyse, 
+nous utilisons les librairies ggplot2 (v3.1.0), ggrepel (v0.8.0) tandis que l'importation de nos données notamment de l'annotation 
+génomique, nous utilisons rjson (v0.2.20) et rtracklayer (v1.38.3). Le génome ainsi que les annotations sont aussi téléchargé par 
+un processus Nextflow grâce à des liens de téléchargement direct et la commande \textit{curl} ou \textit{wget}.
+
+\subsubsection{\textit{T. gondii}}
+
+L'article décrit tout d'abord l'utilisation de l'outil Trimmomatic (v0.39) afin de nettoyer les données et de retirer les séquences 
+adaptatrices ainsi que les \(\textit{reads}\) de faible qualité. 
+Ils utilisent ensuite le génome de \(\textit{Mus\ musculus}\) (l'assemblage "GRCm38.p6") téléchargées depuis la base de données Ensembl 
+(version Release-100). Afin d'estimer l'abondance des transcrits sans étape d'alignement classique, les chercheurs ont employé l'outil 
+Salmon (v1.2.0). Le profil d'expression de chaque transcrit a ensuite été normalisé en TPM \textit{transcripts per million}. 
+Enfin, l'analyse d'expression différentielle a été réalisée à l'aide de DESeq2 avec une version spécifié 3.6.1 afin d'identifier les transcrits différentiellement exprimés 
+(DETs) selon le seuil de $padj < 0.05$ ou $pvalue < 0.05 $ et de $ \vert{}\log_2\text{FC}\vert{} \geq 1.5 $. \par
+
+De la même manière que pour l'article \textit{S. aureus}, notre pipeline comprend une étape préliminaire de récupération des fichiers de séquençage 
+et du transcriptome pour la quantification de Salmon. Il comprend aussi une étape de contrôle qualité des \textit{reads}. L'ambiguïté sur la version de DESeq2 avec une version 3.6.1 qui n'existe pas nous ont mener 
+à penser que celui-ci réfère la version de R sous lequel ils ont utilisé DESeq2. Ainsi nous avons choisis de prendre la dernière version disponible 
+de DESeq2 pour cette version de R qui est v1.26.0~. Nous en avons ensuite induit les versions des autres librairies nécessaire dans le 
+contexte de notre analyse qui sont tximport (v1.14.0) et rtracklayer (v1.46.0) pour l'importation des données. Concernant la 
+visualisation, nous avons utilisé ggplot2 (v3.3.3) et VennDiagram (v1.6.20). Les arguments étants jamais mentionnés dans cette article, 
+nous avons essayer différentes combinaison d'arguments lors de la quantification avec Salmon afin d'essayer de reproduire les résultats 
+attendus dans l'analyse différentielle. Cela est plus détaillé dans la partie \ref{Resultat_gondii}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{D.png}
+    \caption{Schéma du pipeline de l'article \textit{T. gondii}}
+    \label{fig:pip2}
+\end{figure}
+
+\sect{Résultats}\label{Resultat}
+\subsect{Sur l'analyse de \textit{S. aureus}}
+
+Nous avons donc produit le pipeline Nextflow (disponible sur \href{https://github.com/firdaouseloua/Reprohackathon/}{GitHub}). Une première remarque 
+est que les données de séquençage mise à notre disposition dans le dépôt GEO sont déjà nettoyé. En effet, on remarque que le 
+contenue en adaptateurs est nul pour nos échantillons. On va aussi observer que la qualité des lectures sont très bonne entre 
+Q32 et Q36, et toutes les lectures sont de longueurs 65 bases. Il est à noté qu'on retrouve une perturbation à l'extremité 3' 
+mais sans détails supplémentaire de l'article, nous avons préféré rester parcimonieux et ne pas couper des bases à cette extremités.
+Nous avons donc omis l'utilisation de cutadapt bien qu'il soit toutefois implémenté.
+
+On va remarquer dans le contrôle qualité que l'échantillon contrôle R3 possède une profondeur de séquençage nettement moins riche que 
+les autres, avec un taux GC et la proportion de séquence surreprésenté au-delà des intervalles des autres échantillons (Table \ref{tab:fastqc}). 
+
+\begin{table}[H]
+\centering
+\caption{FastQC : taille des bibliothèques, contenu en GC et part des séquences surreprésentées listées par FastQC.}
+\label{tab:fastqc}
+\begin{tabular}{lrrr}
+\toprule
+Échantillon & Lectures & \%GC & Surreprésentées (\%) \\
+\midrule
+Contrôle R1 & 47\,295\,731 & 38 & 10,8 \\
+Contrôle R2 & 46\,239\,687 & 36 & 10,9 \\
+Contrôle R3 & 27\,021\,746 & 44 & 23,4 \\
+Persistant R1 & 51\,906\,500 & 38 & 5,4 \\
+Persistant R2 & 44\,202\,702 & 39 & 10,0 \\
+Persistant R3 & 39\,650\,412 & 38 & 10,8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Dans les résultats d'alignement, on retrouve à nouveau que l'échantillon contrôle R3 possède un taux d'alignement
+bien inférieur, presque divisé par deux rapports aux autres échantillons. 
+
+\begin{table}[H]
+\centering
+\caption{Alignement Bowtie 0.12.7 (paramètres par défaut) sur CP000253.1.}
+\label{tab:bowtie}
+\begin{tabular}{lrrrr}
+\toprule
+Échantillon & Lectures & Alignées & Alignées (\%) & Non alignées (\%) \\
+\midrule
+Contrôle R1 & 47\,295\,731 & 31\,836\,309 & 67,31 & 32,69 \\
+Contrôle R2 & 46\,239\,687 & 35\,675\,245 & 77,15 & 22,85 \\
+Contrôle R3 & 27\,021\,746 & 9\,741\,605 & 36,05 & 63,95 \\
+Persistant R1 & 51\,906\,500 & 32\,930\,043 & 63,44 & 36,56 \\
+Persistant R2 & 44\,202\,702 & 27\,182\,398 & 61,49 & 38,51 \\
+Persistant R3 & 39\,650\,412 & 24\,516\,477 & 61,83 & 38,17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Enfin, on compare notre analyse différentiel avec celle de l'article. Pour effectuer cette comparaison, 
+le tableau des résultats du papier mise à disposition sur le dépôt en tant que fichier 
+supplémentaire. Nous retrouvons dans ces tables, les comptages de chacun des gènes qu'ils ont obtenus ainsi 
+que toutes les valeurs statistiques sur chaque gène tel que le comptage moyen, la p-value et le logfoldchange. 
+A noter que dans ce tableau brut, nous avons remarquer qu'il n'a pas été filtré ou du moins nous avons retrouvé 
+des valeurs NA pour certaines gène.\par 
+
+Pour commencer, nous retrouvons une différence de 8 gènes qui sont omis de notre table et présente dans celle du papier. 
+Ces 8 gènes bien que présent dans la table de résultats du papier, possèdent réalité toutes leur valeurs à NA et 
+font d'eux des gènes non-instructifs. Ainsi, nous retrouvons bien tous les gènes du papier. 
+Suite à l'analyse différentiel DESeq2, nous obtenons 1484 gènes différentiellements exprimés (DEGs) contre 1479 DEGs pour 
+papier. Parmis nos DEGs, nous possédons 1350 DEGs en commun avec 99,1\% similairement régulé (i.e upregulated/downregulated dans le papier 
+-> upregulated/downregulated dans nos résultats). On remarque pour autant 12 gènes inversement régulés que l'on retrouve  
+
+\begin{table}[H]
+\centering
+\caption{Comparaison avec le tableau du papier ($p_{\text{adj}} < 0{,}05$).}
+\begin{tabular}{lr}
+\toprule
+Gènes du papier retrouvés dans mes résultats & 2\,967 / 2\,975 \\
+Gènes différentiellement exprimés : reproduction / papier & 1\,484 / 1\,479 \\
+DEG communs & 1\,350 \\
+DEG uniquement dans la reproduction & 134 \\
+DEG uniquement dans le papier & 129 \\
+Concordance de direction sur les DEG communs & 99,1\,\% (12 gènes inversés) \\
+Corrélation de Spearman des log2FC (2\,967 gènes) & 0,927 \\
+Corrélation de Pearson des log2FC & 0,921 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsect{Sur l'analyse de \textit{T. gondii}}\label{Resultat_gondii}
+
+\sect{Discussions}
+
+\sect{Conclusion}
+
+\newpage
+\printbibliography[heading=bibintoc, title={Bibliographie}]
+
+\end{document}
