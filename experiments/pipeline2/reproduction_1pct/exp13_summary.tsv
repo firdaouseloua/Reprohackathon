@@ -1,0 +1,13 @@
+Metric	Value
+Total transcripts	117135
+Identical counts	89908
+Different counts	27227
+Differences above 1 read	283
+Differences above 10 reads	21
+Different rounded counts	1317
+Mean absolute difference	0.020130968540573117
+Maximum absolute difference	95.06299999999464
+Gpm6b original	1463.12
+Gpm6b repeated	1464.327
+Gpm6b absolute difference	1.2070000000001073
+Repeated processed fragments	30120695
