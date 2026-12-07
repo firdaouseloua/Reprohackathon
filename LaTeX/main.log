@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.6)  7 DEC 2026 14:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.6)  7 DEC 2026 15:24
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1012,83 +1012,98 @@ Package biblatex Info: Automatic encoding selection.
 \openout4 = `main.bcf'.
 
 Package biblatex Info: Trying to load bibliographic data...
-Package biblatex Info: ... file 'main.bbl' found.
- (./main.bbl)
+Package biblatex Info: ... file 'main.bbl' not found.
+
+No file main.bbl.
 Package biblatex Info: Reference section=0 on input line 40.
 Package biblatex Info: Reference segment=0 on input line 40.
 Package hyperref Info: Link coloring ON on input line 40.
- (./main.out) (./main.out)
+(./main.out) (./main.out)
 \@outlinefile=\write5
 \openout5 = `main.out'.
 
- (./main.toc
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 3.
- (/usr/share/texmf/tex/latex/lm/ot1lmr.fd
-File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 3.
- (/usr/share/texmf/tex/latex/lm/omllmm.fd
-File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 3.
- (/usr/share/texmf/tex/latex/lm/omslmsy.fd
-File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 3.
- (/usr/share/texmf/tex/latex/lm/omxlmex.fd
-File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 3.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 3.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 3.
-)
+ (./main.toc)
 \tf@toc=\write6
 \openout6 = `main.toc'.
 
  [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}
 
 ]
-<A.png, id=110, 1445.4pt x 813.0375pt>
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 57.
+ (/usr/share/texmf/tex/latex/lm/ot1lmr.fd
+File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 57.
+ (/usr/share/texmf/tex/latex/lm/omllmm.fd
+File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 57.
+ (/usr/share/texmf/tex/latex/lm/omslmsy.fd
+File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 57.
+ (/usr/share/texmf/tex/latex/lm/omxlmex.fd
+File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 57.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 57.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 57.
+
+
+LaTeX Warning: Citation 'pier2024excessive' on page 2 undefined on input line 59.
+
+
+LaTeX Warning: Citation 'Peyrusson2020' on page 2 undefined on input line 85.
+
+
+Overfull \hbox (19.42552pt too wide) in paragraph at lines 85--85
+[]\T1/lmr/bx/n/10 (-20) Article : In-tra-cel-lu-lar \T1/lmr/bx/it/10 (-20) Sta-phy-lo-coc-cus au-reus \T1/lmr/bx/n/10 (-20) per-sis-ters upon an-ti-bio-tic ex-po-sure [[]] 
+ []
+
+<A.png, id=80, 1445.4pt x 813.0375pt>
 File: A.png Graphic file (type png)
 <use A.png>
-Package pdftex.def Info: A.png  used on input line 111.
+Package pdftex.def Info: A.png  used on input line 109.
 (pdftex.def)             Requested size: 386.95897pt x 217.66217pt.
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/lmr/m/sc/10'.
 (microtype)             Ignoring protrusion settings for this character.
 LaTeX Font Info:    Font shape `T1/lmr/bx/sc' in size <10> not available
-(Font)              Font shape `T1/lmr/m/sc' tried instead on input line 112.
+(Font)              Font shape `T1/lmr/m/sc' tried instead on input line 110.
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/lmr/m/sc/10'.
 (microtype)             Ignoring protrusion settings for this character.
- [2{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]
-<B.png, id=128, 889.3225pt x 601.24625pt>
+
+LaTeX Warning: Citation 'Peyrusson2020' on page 2 undefined on input line 110.
+
+
+LaTeX Warning: Citation 'Peyrusson2020' on page 2 undefined on input line 110.
+
+[2{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]
+
+LaTeX Warning: Citation 'hu2020transcriptomic' on page 3 undefined on input line 114.
+
+<B.png, id=97, 889.3225pt x 601.24625pt>
 File: B.png Graphic file (type png)
 <use B.png>
-Package pdftex.def Info: B.png  used on input line 139.
+Package pdftex.def Info: B.png  used on input line 137.
 (pdftex.def)             Requested size: 241.84843pt x 163.50378pt.
- [3 <./A.png (PNG copy)> <./B.png (PNG copy)>]
-<C.png, id=141, 1144.275pt x 496.85625pt>
-File: C.png Graphic file (type png)
-<use C.png>
-Package pdftex.def Info: C.png  used on input line 191.
-(pdftex.def)             Requested size: 338.58632pt x 147.01862pt.
- [4 <./C.png (PNG copy)>]
-<D.png, id=149, 1025.8325pt x 449.68pt>
-File: D.png Graphic file (type png)
-<use D.png>
-Package pdftex.def Info: D.png  used on input line 231.
-(pdftex.def)             Requested size: 338.58632pt x 148.4223pt.
- [5{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc} <./D.png (PNG copy)>]
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9> on input line 304.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 304.
- [6] [7]
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 327.
+
+LaTeX Warning: Citation 'hu2020transcriptomic' on page 3 undefined on input line 138.
+
+
+LaTeX Warning: Citation 'hu2020transcriptomic' on page 3 undefined on input line 138.
+
+
+Underfull \hbox (badness 3954) in paragraph at lines 138--138
+[]\T1/lmr/m/sc/10 (+20) Figure 2 \T1/lmr/bx/n/10 (+20) ^^U |\T1/lmr/m/n/9 (+20) Dia-gramme de Venn des gènes dif-fé-ren-tiel-le-ment ex-pri-més is-sus de l'ar-ticle \T1/lmr/m/it/9 (+20) T. gon-dii
+ []
+
+[3 <./A.png (PNG copy)> <./B.png (PNG copy)>]
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 156.
  (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -1096,30 +1111,24 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [8] (./main.aux)
- ***********
-LaTeX2e <2023-11-01> patch level 1
-L3 programming layer <2024-01-22>
- ***********
-Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 9B6B7BC8B69B1F2D7B7A6F01727FA04F;3380.
-Package logreq Info: Writing requests to 'main.run.xml'.
-\openout1 = `main.run.xml'.
-
- ) 
-Here is how much of TeX's memory you used:
- 43819 strings out of 474222
- 970438 string characters out of 5748733
- 1941975 words of memory out of 5000000
- 65193 multiletter control sequences out of 15000+600000
- 670135 words of font info for 191 fonts, out of 8000000 for 9000
- 1141 hyphenation exceptions out of 8191
- 99i,12n,101p,1209b,3184s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx9.pfb></usr/share/texmf/fonts/type1/public/lm/lmbxi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmcsc10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi9.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri12.pfb></usr/share/texmf/fonts/type1/public/lm/lmri8.pfb></usr/share/texmf/fonts/type1/public/lm/lmri9.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb>
-Output written on main.pdf (8 pages, 1676759 bytes).
-PDF statistics:
- 291 PDF objects out of 1000 (max. 8388607)
- 231 compressed objects within 3 object streams
- 38 named destinations out of 1000 (max. 500000)
- 60065 words of extra memory for PDF output out of 61914 (max. 10000000)
-
+<C.png, id=108, 1144.275pt x 496.85625pt>
+File: C.png Graphic file (type png)
+<use C.png>
+Package pdftex.def Info: C.png  used on input line 183.
+(pdftex.def)             Requested size: 338.58632pt x 147.01862pt.
+ [4{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc} <./C.png (PNG copy)>]
+<D.png, id=119, 1025.8325pt x 449.68pt>
+File: D.png Graphic file (type png)
+<use D.png>
+Package pdftex.def Info: D.png  used on input line 259.
+(pdftex.def)             Requested size: 338.58632pt x 148.4223pt.
+ [5 <./D.png (PNG copy)>] [6]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <9> on input line 342.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <6> on input line 342.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <8> on input line 434.
+ [7{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}] [8]
+!pdfTeX error: pdflatex (file ./Venn_Fig2B_EXP05.png): libpng: internal error
+ ==> Fatal error occurred, no output PDF file produced!

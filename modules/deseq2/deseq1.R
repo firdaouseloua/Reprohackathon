@@ -94,10 +94,10 @@ p <- ggplot(plot1, aes(x = log2(baseMean), y = log2FoldChange, color = significa
              aes(fill = significant), shape = 21,
              color = "black", size = 1, stroke = 0.5) +
   geom_segment(data = lab, aes(x = xs, y = ys, xend = x, yend = y),
-               color = "black", linewidth = 1, inherit.aes = FALSE) +
+               color = "black", size = 1, inherit.aes = FALSE) +
   geom_text(data = lab, aes(x = xt, y = yt, label = gene),
             fontface = "italic", size = 5, inherit.aes = FALSE) +
-  geom_hline(yintercept = 0, linetype = "dashed", color = "black", linewidth = 1) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "black", size = 1) +
   annotate("point", x = 0.7, y = -4.7,  color = "#808080", size = 1) +
   annotate("point", x = 0.7, y = -5.15, color = "red",     size = 1) +
   annotate("point", x = 0.7, y = -5.6,  shape = 21, fill = "white", color = "black", size = 1, stroke = 0.5) +
@@ -116,7 +116,7 @@ p <- ggplot(plot1, aes(x = log2(baseMean), y = log2FoldChange, color = significa
   theme_classic(base_size = 14) +
   theme(
     aspect.ratio = 1,
-    panel.border = element_rect(colour = "black", fill = NA, linewidth = 1.5),
+    panel.border = element_rect(colour = "black", fill = NA, size = 1.5),
     axis.line = element_blank(),
     legend.position = "none") 
 
@@ -139,7 +139,7 @@ plot2$y <- pmax(pmin(plot2$log2FoldChange, 4.2), -4.2)
 plot2
 p2 <- ggplot(plot2, aes(x = baseMean, y = y, color = significant,
                         fill = significant, shape = position)) +
-  geom_hline(yintercept = 0, linetype = "dashed", color = "black", linewidth = 0.4) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "black", size = 0.4) +
   geom_point(alpha = 0.5, size = 1) +
   scale_shape_manual(values = c("in" = 16, "up" = 17, "down" = 25)) +
   scale_color_manual(values = c("FALSE" = "black", "TRUE" = "red")) +
@@ -255,7 +255,7 @@ ggplot(df, aes(lfc_paper, lfc_mine, color = agreement)) +
 ggsave(
   "cmp_scatter.png",
   width = 7,
-  height = 6,*
+  height = 6,
   dpi = 300
   )
 
