@@ -13,6 +13,7 @@ include { BOWTIE_INDEX } from './modules/bowtie/bowtie_index'
 include { BOWTIE_ALIGN } from './modules/bowtie/bowtie_align'
 include { FEATURECOUNT } from './modules/subread/featureCount'
 include { RUN_DESEQ2 } from './modules/deseq2/deseq2'
+include { RUN_DESEQ1 } from './modules/deseq2/deseq1'
 
 workflow {
 
@@ -34,26 +35,32 @@ workflow {
         BOWTIE_INDEX(REF_GENOME_AUREUS.out.genome)
 
         FASTQ(metadata)
-        FASTQC(FASTQ.out.fastq)
-        CUTADAPT(FASTQ.out.fastq)
-        FASTQC_TRIMMED(CUTADAPT.out.trimmed_reads)
+        //FASTQC(FASTQ.out.fastq)
+        //CUTADAPT(FASTQ.out.fastq)
+        //FASTQC_TRIMMED(CUTADAPT.out.trimmed_reads)
         // Avoid huge intermediate SAM files
         BOWTIE_ALIGN(BOWTIE_INDEX.out.index_dir, 
-                     CUTADAPT.out.trimmed_reads)
+                     FASTQ.out.fastq)
 
         FEATURECOUNT(REF_GENOME_AUREUS.out.annotation,
                      BOWTIE_ALIGN.out.bam)
 
+        def r_script   = file("${projectDir}/modules/deseq2/deseq1.R", checkIfExists: true)
+        def counts     = FEATURECOUNT.out.count_file.map { meta, sf -> sf }.collect()
+        def references = REF_GENOME_AUREUS.out.annotation.mix(REF_GENOME_AUREUS.out.kegg).collect()
+        def paper_gz   = file(params.paper_url)
+
+        RUN_DESEQ1(r_script, counts, references, paper_gz)
+
     } else if (params.study_accession == 'PRJNA483261') {
 
         FASTQ(metadata)
-        FASTQC(FASTQ.out.fastq)
+        //FASTQC(FASTQ.out.fastq)
         //TRIMMOMATIC(FASTQ.out.fastq)
         //FASTQC_TRIMMED(TRIMMOMATIC.out.trimmed_reads)
-        // Same Ensembl release for both reference files
+
         REF_GENOME_MOUSE()
-        // Build the index once for all samples
-        SALMON_INDEX(REF_GENOME_MOUSE.out.gentrome, REF_GENOME_MOUSE.out.decoy)
+        SALMON_INDEX(REF_GENOME_MOUSE.out.transcripts)
 
         QUANTIFICATION(FASTQ.out.fastq, SALMON_INDEX.out.index)
         r_script_ch = channel.fromPath("${projectDir}/modules/deseq2/deseq2.R", checkIfExists: true)

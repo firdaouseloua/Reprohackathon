@@ -6,25 +6,20 @@ process SALMON_INDEX {
     publishDir "${params.outdir}/index", mode: 'copy'
 
     input:
-    path gentrome
-    path decoy
+    path transcripts
 
     output:
     path "salmon_index", emit: index
 
     script:
     """
-    
-    # Explicit k-mer size for reproducibility
     salmon index \\
-        -t ${gentrome} \\
+        -t ${transcripts} \\
         -i salmon_index \\
-        -d ${decoy} \\
         --gencode \\
         -k 31 \\
         -p ${task.cpus}
 
-    # At least make sure we actually built an index
     test -s salmon_index/versionInfo.json
     test -s salmon_index/info.json
     """

@@ -1,0 +1,11 @@
+FROM rocker/rstudio:3.6.1
+
+# Copy the exact Micromamba R + DESeq2 1.26.0 environment from your working image
+COPY --from=ottarein/deseq2:1.26.0 /opt/conda /opt/conda
+
+# Point RStudio Server to your Micromamba R binary and shared libraries
+RUN echo "rsession-which-r=/opt/conda/bin/R" >> /etc/rstudio/rserver.conf \
+    && echo "rsession-ld-library-path=/opt/conda/lib" >> /etc/rstudio/rserver.conf \
+    && echo 'PATH="/opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"' >> /opt/conda/lib/R/etc/Renviron.site
+
+ENV PATH="/opt/conda/bin:$PATH"

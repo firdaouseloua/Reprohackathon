@@ -1,0 +1,9 @@
+FROM bioconductor/release_core2:R3.4.0_Bioc3.5
+
+# Copy the exact Micromamba R + DESeq2 1.16.1 environment from your working image
+COPY --from=ottarein/deseq2:1.16.1 /opt/conda /opt/conda
+
+# Point RStudio Server to your Micromamba R binary and shared libraries (libgfortran.so.3)
+RUN echo "rsession-which-r=/opt/conda/bin/R" >> /etc/rstudio/rserver.conf \
+    && echo "rsession-ld-library-path=/opt/conda/lib" >> /etc/rstudio/rserver.conf \
+    && echo 'export LD_LIBRARY_PATH="/opt/conda/lib:$LD_LIBRARY_PATH"' >> /opt/conda/lib/R/etc/ldpaths

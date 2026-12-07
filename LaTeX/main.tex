@@ -1,0 +1,867 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=20mm,top=21mm,bottom=20mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{csquotes}
+\usepackage[table]{xcolor}
+\usepackage{lmodern,microtype,amsmath,booktabs,tabularx,array,graphicx,pgfplots,fancyhdr}
+\rmfamily
+\DeclareFontShape{T1}{lmr}{bx}{sc}{<-> ssub * lmr/m/sc}{}
+\usepackage{subcaption}
+\DeclareCaptionFormat{custom}{%
+    \textbf{#1#2}{\small #3}%
+}
+\captionsetup{format=custom}
+\usepackage[backend=biber, style=numeric, sorting=none]{biblatex}
+\addbibresource{ref.bib}
+\usepackage{float}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal}
+\pgfplotsset{compat=1.18}
+\definecolor{navy}{HTML}{18364A}
+\definecolor{teal}{HTML}{127D80}
+\definecolor{slate}{HTML}{64748B}
+\definecolor{orange}{HTML}{B66A2B}
+\definecolor{pale}{HTML}{EEF5F5}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\renewcommand{\arraystretch}{1.05}
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[L]{\small\textcolor{slate}{REPROHACKATHON : RNA-SEQ}}
+\fancyhead[R]{\small\textcolor{slate}{Rapport d'analyse}}
+\fancyfoot[L]{\small\textcolor{slate}{7 décembre 2026}}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\newcommand{\sect}[1]{\section{\textcolor{navy}{#1}}}
+\newcommand{\subsect}[1]{\subsection{\textcolor{navy}{#1}}}
+\newcommand{\takeaway}[1]{\par\medskip\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{Key finding.} #1}}\par\medskip}
+\newcommand{\figcaption}[1]{\par\smallskip{\small\textcolor{slate}{#1}}\par}
+\pgfplotsset{reportaxis/.style={width=.94\linewidth,height=4.7cm,axis lines=left, tick label style={font=\small},label style={font=\small},legend style={font=\small,draw=none,legend columns=2},ymajorgrids=true,grid style={gray!18},clip=false}}
+\begin{document}
+{\color{teal}\small\bfseries M2 BIBS-IA \enspace | \enspace REPROHACKATHON}\par
+\vspace{5mm}
+{\color{navy}\Huge\bfseries Étude sur la reproductibilité : Analyse de données RNA-seq\par}
+\vspace{3mm}
+{\large Par Eloïse Dubois-Delaloge, Franck Pan, Klervi Inizan, Firdaous Elouadi\par}
+\vspace{2mm}
+{\small Code et Documentation disponible sur GitHub : \href{https://github.com/firdaouseloua/Reprohackathon/}{Lien du dépôt}.\par}
+\vspace{5mm}\hrule\vspace{5mm}
+
+\tableofcontents     
+\newpage
+\sect{Introduction}\label{sec:introduction}
+\subsect{Qu'est-ce que la reproductibilité ?}\label{sec:reproductibilité}
+
+\enspace\enspace Au cours des dernières années le nombre de papier publiés dans un journal a connu une augmentation fulgurante. 
+En 2022, on comptait une augmentation d'environ $\sim$47\% d'article au total comparé à l'année 2016. Cette hausse
+est observée dans tous les journaux et reflète intrinsèquement une baisse du temps investi dans l'obtention des résultats, 
+sa validation et du peer-reviewing \cite{pier2024excessive}.
+Cela pose la question fondamentale :
+\begin{center}
+    \vspace{1mm}
+    \textit{\large Peut-on reproduire les résultats des articles scientifiques ?}
+    \vspace{1mm}
+\end{center}
+Un article est dit reproductible lorsqu'un lecteur, à partir des seules informations qu'il contient 
+(outils, protocoles, données), peut obtenir des résultats identiques, ou très proches, et parvenir de façon indépendante aux mêmes conclusions. \par
+
+Cette problématique est d'autant plus prégnante en bio-informatique, où les outils suivent des algorithmes précis dont 
+les résultats sont, en général, déterministes. On pourrait donc s'attendre à ce que tous les articles incluant une analyse 
+bio-informatique puissent être reproduits fidèlement. Pourtant, ce n'est pas le cas : reproduire exactement les résultats 
+exige d'utiliser les mêmes outils, les mêmes données, les mêmes paramètres et, parfois, la même version de chaque logiciel. 
+Or ces informations ne sont pas toujours fournies dans les articles, ou le sont de manière trop vague, ce qui laisse une 
+ambiguïté sur le protocole réellement employé. C'est précisément ce problème que nous souhaitons mettre en évidence dans cette
+ étude. Nous voulons démontrer l'importance de la reproductibilité en comparant deux tentatives de reproduction des résultats de deux 
+ articles reposant sur l'analyse de données RNA-seq. L'objectif est d'identifier les limites de reproductibilité de ces articles et de 
+ comprendre les \textit{gaps} (manques ou obstacles) qui nous ont empêchés de retrouver leurs résultats. Ce travail est également une mise en pratique 
+ de la reproductibilité : nous veillons à ce que notre propre analyse puisse être reproduite fidèlement par une personne tierce.
+
+\subsect{Articles de l'étude}\label{sec:article}
+
+\enspace\enspace Pour cette étude, nous nous sommes procurés deux articles scientifiques effectuant dans leur protocole une analyse de données 
+RNA-seq. L'objectif est de reproduire certains des résultats de ces articles étant donné les informations disponibles dans leurs manuscrits.
+
+\subsubsection{Article : Intracellular \textit{Staphylococcus aureus} persisters upon antibiotic exposure \texorpdfstring{\cite{Peyrusson2020}}{(Peyrusson et al., 2020)}}
+
+\enspace\enspace Cet article porte sur les bactéries « persistantes », des sous-populations capables d'adopter un état 
+transitoire d'arrêt de croissance et de tolérance à des concentrations létales d'antibiotiques. Ce phénomène phénotypique, 
+distinct de la résistance génétique, favorise les infections chroniques. Chez \textit{Staphylococcus aureus}, la survie à 
+l'intérieur des cellules de l'hôte est un facteur majeur de récidive, car ces formes intracellulaires répondent moins bien 
+aux traitements. Les mécanismes qui déclenchent et régulent le passage vers un phénotype persistant dans les cellules 
+eucaryotes restent pourtant mal compris. L'article vise donc à caractériser, à l'échelle de la cellule unique, la dynamique 
+de ces formes persistantes intracellulaires de \textit{S. aureus} lors d'une exposition aux antibiotiques, et à explorer les 
+facteurs moléculaires et métaboliques sous-jacents afin d'éclairer l'origine des échecs thérapeutiques.\footnote{Dans la suite de cette étude, 
+on désignera cet article par : article \textit{S. aureus}.}\par
+
+Les auteurs identifient 1~477 gènes différentiellement exprimés (DEGs) à partir d'une analyse RNA-seq portant sur 2~967 gènes 
+codants. L'expérience compare deux groupes, \textit{intracellular persisters} et \textit{control}, chacun composé de trois 
+réplicats biologiques indépendants, soit six échantillons au total (les noms individuels des réplicats ne sont pas précisés 
+dans l'article). Parmi les 1~477 DEGs détectés, 710 sont surexprimés (\textit{upregulated}) et 767 sont sous-exprimés 
+(\textit{downregulated}) dans le groupe \textit{intracellular persisters} par rapport au groupe \textit{control}. Pour cet 
+article, nous souhaitons reproduire leur pipeline d'analyse RNA-seq afin de retrouver ces mêmes DEGs, ainsi que deux figures 
+: « \textit{Fig. 3c: MA-plot of the genes related to translation} »\label{MAplotproteinpaper} et 
+« \textit{Supplementary Fig. 3: MA-plot of the complete RNA-Seq dataset} » 
+(Figure~\ref{fig:ma_plots_papier}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{A.png}
+    \caption{\textbf{A} MA-plot sur les gènes liés à la traduction (i.e. Fig.~3c). \textbf{B} MA-plot sur tous les gènes (i.e. Sup.~Fig.~3). Ces deux figures sont issues de l'article \textit{S. aureus} \protect\cite{Peyrusson2020} que nous souhaitons reproduire.}
+    \label{fig:ma_plots_papier}
+\end{figure}
+
+\subsubsection{Article : Transcriptomic Profiling of Mouse Brain During Acute and Chronic Infections by \textit{Toxoplasma gondii} Oocysts \texorpdfstring{\cite{hu2020transcriptomic}}{(Hu et al., 2020)}}
+
+\enspace\enspace Cette article porte sur \textit{Toxoplasma gondii}, un parasite protozoaire intracellulaire très répandu et qui infecte environ un tiers de la population 
+mondiale. Ce parasite présente une affinité particulière pour le cerveau, où il persiste durablement sous forme de kystes dormants. Bien que 
+l'infection soit généralement asymptomatique chez les personnes en bonne santé, elle est associée à certains troubles neurologiques 
+chroniques et peut provoquer une encéphalite sévère, voire mortelle, en cas de réactivation chez les patients immunodéprimés. 
+Alors que l'ingestion d'oocystes constitue l'une des principales voies naturelles de contamination, les mécanismes moléculaires 
+par lesquels cette forme du parasite affecte le système nerveux central demeurent encore mal compris. Cette étude a donc pour 
+objectif d'analyser les modifications de l'expression des gènes dans le cerveau de souris lors des phases aiguë et chronique d'une 
+infection par des oocystes de \textit{T. gondii}, afin de mieux cerner les processus à l'origine de la toxoplasmose cérébrale et 
+d'orienter de futures pistes thérapeutiques.\footnote{Dans la suite de cette étude, on se référera à cette article par : 
+article \textit{T. gondii}.}
+
+Dans cet article, les chercheurs identifient 936 et 2~081 transcrits différentiellement exprimés (DETs) lors des phases aiguë et 
+chronique de l'infection cérébrale, respectivement, à partir de leur analyse RNA-seq. L'expérience porte sur douze souris séronégatives 
+réparties aléatoirement en quatre groupes de 3 réplicats biologiques indépendants, soit 12 échantillons au total : deux groupes infectés 
+par des oocystes de \textit{Toxoplasma gondii} analysés à 11 jours post-infection pour la phase aiguë (\textit{T111}, 
+\textit{T112}, \textit{T113}) et à 33 jours pour la phase dite chronique (\textit{T331}, \textit{T332}, \textit{T333}), 
+comparés à leurs groupes contrôles respectifs non infectés (\textit{C111}, \textit{C112}, \textit{C113} et \textit{C331}, 
+\textit{C332}, \textit{C333}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{B.png}
+    \caption{Diagramme de Venn des gènes différentiellement exprimés issus de l'article \textit{T. gondii} \protect\cite{hu2020transcriptomic} qu'on souhaite reproduire.}
+    \label{fig:venn_diagramm_papier}
+\end{figure}
+Parmi les DETs détectés, on compte en phase aiguë (11~dpi) 789 transcrits surexprimés (\textit{upregulated}) et 147 
+sous-exprimés (\textit{downregulated}), tandis qu'en phase chronique (33~dpi), on dénombre 1~908 transcrits surexprimés et 
+173 sous-exprimés par rapport aux groupes contrôles. La comparaison entre les deux stades montre que 618 transcrits surexprimés
+sont communs aux phases aiguë et chronique, contre seulement 6 transcrits sous-exprimés partagés. Pour cet article, nous 
+souhaitons reproduire leur pipeline d'analyse RNA-seq afin de retrouver ces mêmes DETs, ainsi que le diagramme de Venn 
+illustrant le chevauchement des transcrits régulés entre les infections aiguë et chronique : 
+« \textit{Fig. 2B: Venn diagram showing the overlap of DETs} » (Figure~\ref{fig:venn_diagramm_papier}).
+
+
+\sect{Matériels \& Méthodes}\label{sec:matériels_méthodes}
+\subsect{Données}\label{sec:données}
+
+Les données de séquençage de l'article \textit{S. aureus} ont été mises à disposition sur le dépôt \textit{Gene Expression Omnibus} 
+(GEO) sous l'accession GSE139659 (BioProject PRJNA586837). Celles de l'article \textit{T. gondii} ont été déposées auprès du 
+\textit{National Center for Biotechnology Information} (NCBI) sous le BioProject PRJNA483261. Ces deux dépôts nous ont 
+donné un accès direct aux fichiers \texttt{.fastq} des deux articles, à partir desquels nous avons mené notre analyse RNA-seq.
+
+\subsect{Outils \& Librairies}\label{sec:librairie}
+
+Afin de reproduire les analyses RNA-seq des articles sélectionnés et de garantir la reproductibilité de nos propres analyses,
+ nous avons choisi d'utiliser un système de \textit{workflow}. Parmi les plus connus figurent Snakemake et Nextflow. 
+ Pour cette étude, nous avons implémenté les pipelines d'analyse des deux articles dans un pipeline Nextflow, mis à disposition
+ de quiconque souhaiterait reproduire nos résultats.\par
+
+Les deux articles utilisent des outils différents, parfois dans des versions précises. Afin de reproduire fidèlement leurs 
+environnements d'analyse, nous avons associé à Nextflow l'utilisation de \textit{containers} (environnements isolés). Tous les 
+environnements ont été construits avec Docker et leurs images sont publiques sur \textit{Docker Hub}, sous le compte 
+\texttt{ottarein}, suivi du nom de l'outil et, le cas échéant, de sa version (ex. \href{https://hub.docker.com/r/ottarein/deseq2}
+{ottarein/deseq2:1.16.1}).
+
+\subsubsection{\textit{S. aureus}}
+
+L'article \textit{S. aureus} décrit d'abord l'utilisation de \texttt{cutadapt} (v1.11) pour retirer les séquences adaptatrices,
+ en filtrant les \textit{reads} de longueur inférieure à 25 bases (\texttt{-m 25}). Les \textit{reads} sont ensuite alignés
+  avec \texttt{Bowtie} (v0.12.7, paramètres par défaut) sur le génome de \textit{S. aureus}, préalablement indexé. Ce génome, 
+  référencé dans l'article sous l'identifiant CP000253.1, correspond à l'assemblage ASM1342v1 (reference) du NCBI. À partir de 
+  l'annotation associée, \texttt{featureCounts} (Subread v1.4.6-p3) produit la matrice de comptages bruts par gène, avec les 
+  arguments \texttt{-t gene -g ID -s 1}. Cette matrice sert enfin d'entrée à l'analyse d'expression différentielle avec 
+  \texttt{DESeq2} (v1.16) sous R (v3.4.1).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{C.png}
+    \caption{Schéma du pipeline de l'article \textit{S. aureuss}}
+    \label{fig:pip1}
+\end{figure}
+
+Par ailleurs, l'article mentionne l'utilisation de la base de données \textit{KEGG Orthology}, via le code d'organisme 
+correspondant au génome CP000253.1, afin d'annoter les gènes. Dans l'analyse d'expression différentielle avec DESeq2, 
+un gène est considéré comme différentiellement exprimé (DEG) lorsque $padj < 0{,}05$.\par
+
+Notre pipeline reproduit fidèlement la méthode décrite dans l'article (Figure~\ref{fig:pip1}), avec les mêmes arguments et 
+le même seuil. Il ajoute toutefois la récupération automatique des fichiers \texttt{.fastq} depuis le BioProject PRJNA586837, 
+réalisée avec \texttt{fastq-dl} (v4.0.1, dernière version disponible), qui permet aussi d'obtenir les métadonnées des 
+échantillons. Nous effectuons également un contrôle qualité avec \texttt{FastQC} (v0.12.1) et utilisons \texttt{samtools} 
+(v1.21) pour convertir directement la sortie de \texttt{Bowtie} en fichiers \texttt{.bam}. Pour la visualisation, nous 
+employons les librairies R \texttt{ggplot2} (v3.1.0) et \texttt{ggrepel} (v0.8.0), et pour l'importation des données, notamment de 
+l'annotation génomique, \texttt{rjson} (v0.2.20) et \texttt{rtracklayer} (v1.38.3). Le génome et ses annotations sont eux 
+aussi téléchargés par un processus Nextflow, via des liens de téléchargement direct et la commande \texttt{curl} ou 
+\texttt{wget}.
+
+
+
+\subsubsection{\textit{T. gondii}}
+
+L'article décrit l'utilisation de \texttt{Trimmomatic} (v0.39) pour le nettoyage des lectures, suivie d'une
+ quantification des transcrits avec \texttt{Salmon} (v1.2.0), à partir de la référence murine GRCm38.p6 d'Ensembl 
+ (release 100). Les abondances sont exprimées en TPM (\textit{Transcripts Per Million}), et l'analyse différentielle
+ est réalisée avec \texttt{DESeq2}.
+
+Plusieurs informations restent cependant ambiguës. La version 3.6.1 attribuée à \texttt{DESeq2} semble correspondre à une 
+version de R. Par ailleurs, les méthodes mentionnent une p-value brute et un seuil $|\log_2 \mathrm{FC}| \geq 1{,}5$, alors 
+que les résultats utilisent une p-value ajustée et un seuil strict de fold change. Nous avons donc retenu les critères 
+associés aux résultats : $p_{\mathrm{adj}} < 0{,}05$ et $|\log_2 \mathrm{FC}| > 1{,}5$.
+
+Notre pipeline collectif automatise le téléchargement des données, le contrôle qualité avec \texttt{FastQC}, la préparation 
+de la référence, l'indexation, la quantification et l'analyse différentielle. Les lectures étant déjà nettoyées, nous n'avons 
+pas appliqué de seconde étape de \textit{trimming}.
+
+En complément du pipeline collectif, nous avons réalisé une reproduction indépendante afin d'étudier l'influence des paramètres
+ non précisés dans l'article. La configuration finale, nommée EXP05, repose sur un transcriptome Ensembl (release 100), un 
+ index \texttt{Salmon} avec des \textit{k-mers} de 31 bases et sans séquences \textit{decoy}, ainsi que sur R (v3.6.1), 
+ \texttt{DESeq2} (v1.26.0) et \texttt{tximport} (v1.14.2).
+
+Le pipeline collectif utilise la référence GENCODE M25 et prépare des séquences \textit{decoy} à partir du génome murin. 
+Ces séquences permettent de limiter l'attribution erronée, aux transcrits annotés, de lectures provenant d'autres régions 
+génomiques.
+
+L'article ne précisant pas l'utilisation de decoys, nous
+avons choisi pour la reproduction indépendante un index
+contenant uniquement les séquences du transcriptome Ensembl.
+Nous n'avons cependant pas isolé expérimentalement l'effet
+de ce paramètre.
+
+Pour la reproduction indépendante, l'index Salmon
+(v1.2.0) est construit avec des k-mers de 31 bases
+(\texttt{-k 31}) et quatre threads (\texttt{-p 4}).
+La quantification est réalisée sur les lectures paired-end
+(\texttt{-1} et \texttt{-2}), avec détection automatique
+du type de bibliothèque (\texttt{-l A}) et huit threads
+(\texttt{-p 8}). Les corrections de biais GC et de
+séquences ne sont pas activées. La validation des
+alignements reste celle utilisée par défaut dans
+Salmon 1.2.0.
+
+Cette configuration est donc différente de celle
+du pipeline collectif.
+
+Les comptages estimés par \texttt{Salmon} sont arrondis puis utilisés directement dans \texttt{DESeq2}, sans agrégation au 
+niveau des gènes ni correction supplémentaire par la longueur des transcrits. Deux modèles indépendants sont ajustés pour 
+comparer les souris infectées aux contrôles à J11 et J33.
+
+L'ensemble de ces choix a été évalué par des analyses de
+sensibilité présentées dans la section~\ref{Resultat_gondii}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{D.png}
+    \caption{Schéma du pipeline de l'article \textit{T. gondii}}
+    \label{fig:pip2}
+\end{figure}
+
+\sect{Résultats}\label{Resultat}
+\subsect{Sur l'analyse de \textit{S. aureus}}
+
+Nous avons donc produit le pipeline Nextflow (disponible sur \href{https://github.com/firdaouseloua/Reprohackathon/}{GitHub}). Premièrement, on peut remarquer
+que les données de séquençage mises à notre disposition dans le dépôt GEO sont déjà nettoyées. En effet, on peut voir que le 
+contenu en adaptateurs de nos échantillons n'est pas idéal. On peut aussi observer que la qualité des lectures sont très bonnes entre 
+Q32 et Q36, et toutes les lectures sont de longueur égale à 65 bases. Il faut également noter que l'on retrouve une perturbation à l'extrémité 3' 
+qui n'a pas de détails supplémentaires dans l'article, nous avons préféré rester parcimonieux et ne pas couper des bases à cette extrémité.
+Nous avons donc omis l'utilisation de cutadapt bien qu'il soit toutefois implémenté.
+
+On peut remarquer dans le contrôle qualité que l'échantillon contrôle R3 possède une profondeur de séquençage nettement moins riche que 
+les autres, avec un taux GC et une proportion de séquence surreprésentés au-delà des intervalles des autres échantillons (Table \ref{tab:fastqc}). 
+
+\begin{table}[H]
+\centering
+\caption{FastQC : taille des bibliothèques, contenu en GC et part des séquences surreprésentées listées par FastQC.}
+\label{tab:fastqc}
+\begin{tabular}{lrrr}
+\toprule
+Échantillon & Lectures & \%GC & Surreprésentées (\%) \\
+\midrule
+Contrôle R1 & 47\,295\,731 & 38 & 10,8 \\
+Contrôle R2 & 46\,239\,687 & 36 & 10,9 \\
+Contrôle R3 & 27\,021\,746 & 44 & 23,4 \\
+Persistant R1 & 51\,906\,500 & 38 & 5,4 \\
+Persistant R2 & 44\,202\,702 & 39 & 10,0 \\
+Persistant R3 & 39\,650\,412 & 38 & 10,8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Dans les résultats d'alignement, on retrouve à nouveau que l'échantillon contrôle R3 possède un taux d'alignement
+bien inférieur, presque divisé par deux en comparant aux autres échantillons. 
+
+\begin{table}[H]
+\centering
+\caption{Alignement Bowtie 0.12.7 (paramètres par défaut) sur CP000253.1.}
+\label{tab:bowtie}
+\begin{tabular}{lrrrr}
+\toprule
+Échantillon & Lectures & Alignées & Alignées (\%) & Non alignées (\%) \\
+\midrule
+Contrôle R1 & 47\,295\,731 & 31\,836\,309 & 67,31 & 32,69 \\
+Contrôle R2 & 46\,239\,687 & 35\,675\,245 & 77,15 & 22,85 \\
+Contrôle R3 & 27\,021\,746 & 9\,741\,605 & 36,05 & 63,95 \\
+Persistant R1 & 51\,906\,500 & 32\,930\,043 & 63,44 & 36,56 \\
+Persistant R2 & 44\,202\,702 & 27\,182\,398 & 61,49 & 38,51 \\
+Persistant R3 & 39\,650\,412 & 24\,516\,477 & 61,83 & 38,17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Enfin, on compare notre analyse différentielle avec celle de l'article. Pour effectuer cette comparaison, on utilise notamment
+le tableau des résultats du papier mis à disposition sur le dépôt en tant que fichier 
+supplémentaire. Nous retrouvons dans ces tables, les comptages de chacun des gènes que les auteurs ont obtenus, ainsi 
+que toutes les valeurs statistiques sur chaque gène tel que le comptage moyen, la p-value et le LogFoldChange. 
+A noter que dans ce tableau brut, nous avons remarqué que les valeurs NA n'ont pas été filtrées pour certains gènes.\par 
+
+Pour commencer la comparaison, nous retrouvons une différence de 8 gènes qui sont omis de notre table et présente dans celle du papier. 
+Ces 8 gènes, bien que présents dans la table de résultats du papier, possèdent en réalité NA pour toutes les valeurs, ce qui fait
+d'eux des gènes non-instructifs. Ainsi, nous retrouvons bien tous les gènes du papier. 
+Suite à l'analyse différentielle DESeq2, nous obtenons 1484 gènes différentiellement exprimés (DEGs) contre 1479 DEGs dans 
+l'article. Parmis nos DEGs, nous possédons 1350 DEGs en commun avec 99,1\% similairement régulés (i.e upregulated/downregulated dans le papier 
+-> upregulated/downregulated dans nos résultats)\ref{tab:deseq21}. Nous avons 2460 gènes bien classés et 258 gènes avec un classement 
+erroné qui s'avère être un désaccord bénin, probablement dû a une valeur de p-value ajustée proche du seuil $padj = 0.05$
+(Annexe \ref{ann:cmp_confusion}). On retrouve cette conclusion dans la représentation en boxplot des écarts de log2FC entre nos résultats
+et ceux du papier avec un écart médian de 0.1 pour les gènes correctement classés et un écart plus grand de 0.4 pour les mal classés.\par
+
+On remarque pour autant 12 gènes inversement régulés. En investigant ces 12 gènes inversement régulés, on remarque que nos comptages 
+sont, pour ces 12 gènes, bien inférieurs par rapport à ceux du papier (Annexe \ref{ann:cmp_comparaison_cpm}). En comparant nos comptages normalisés par 
+la profondeur de séquençage (\textit{Counts Per Million}), on peut remarquer que la grande majorité de nos comptages pour 
+chaque gène ont effectivement une médiane à 0 par rapport à celle du papier, ce qui signifie que nous parvenons, dans la 
+majorité des cas, à retrouver les mêmes valeurs d'expression que l'étude de référence, à l'exception de quelques gènes spécifiques (Annexe \ref{ann:boxplotlog2fc}). 
+
+\begin{table}[H]
+\centering
+\caption{Comparaison avec le tableau du papier ($p_{\text{adj}} < 0{,}05$).}
+\label{tab:deseq21}
+\begin{tabular}{lr}
+\toprule
+Gènes du papier retrouvés dans mes résultats & 2\,967 / 2\,975 \\
+Gènes différentiellement exprimés : reproduction / papier & 1\,484 / 1\,479 \\
+DEG communs & 1\,350 \\
+DEG uniquement dans la reproduction & 134 \\
+DEG uniquement dans le papier & 129 \\
+Concordance de direction sur les DEG communs & 99,1\,\% (12 gènes inversés) \\
+Corrélation de Spearman des log2FC (2\,967 gènes) & 0,927 \\
+Corrélation de Pearson des log2FC & 0,921 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Figure reproduite}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{full.png}
+    \caption{Graphes de l'article à côté des nôtres.
+    A. MA-plot des gènes liés à la traduction venant de l'article \textit{T. gondii}.
+    B. MA-plot des données RNA-seq complètes venant de l'article \textit{T. gondii}.
+    C. MA-plot des gènes liés à la traduction reproduit par notre pipeline.
+    D. MA-plot des données RNA-seq complètes reproduit par notre pipeline.}
+    \label{fig:full}
+\end{figure}
+
+Pour simplifier la comparaison des graphes entre ceux de l'article et ceux
+que nous avons produits, nous avons fait en sorte d'avoir un design le plus
+similaire possible. En ce qui concerne le graphe utilisant les gènes liés à la
+traduction, l'article utilisait comme référence une \href{https://www.genome.jp/kegg-bin/get_htext?sao00001.keg}{page KEGG Orthology}.
+Ne précisant pas quels gènes dans cette référence ils ont considérés comme liés à
+la traduction, nous avons décidé d'utiliser les feuilles "09122 Translation" et
+"00970 Aminoacyl-tRNA biosynthesis".
+Pour commencer la comparaison entre les figures \ref{fig:full}
+A. et \ref{fig:full} C., on peut remarquer qu'il reste quelques différences de
+design, notamment sur la légende mais surtout sur le placement des étiquettes
+des quelques gènes ayant bénéficié d'une étiquette de l'article. En revanche,
+malgré les étiquettes à des endroits différents, les points, eux, sont positionnés
+similairement sur le graphe du papier et le nôtre. On peut remarquer également qu'il
+semblerait que nous avons obtenu un nombre similaire de gènes significatifs
+pour le log2FC négatif alors qu'il semble en manquer une grande quantité pour le
+log2FC positif. Cette différence vient possiblement de la différence de sélection
+des gènes liés à la traduction, mais aussi d'un manque de détection de certains gènes.
+Ensuite, dans le cas des figures \ref{fig:full} B. et \ref{fig:full} D., la
+forme des nuages de points sont très similaires. De plus, le nombre de gènes
+significatifs semble plus proche que la comparaison des deux autres figures,
+même si le nuage rouge de notre figure est tout de même un peu plus
+clairsemé que celui de l'article, ce qui rejoint l'hypothèse d'un manque de
+détection de la significativité de certains gènes dans notre analyse par rapport
+à la leur. Toutefois, notre analyse a obtenu 1486 DEGs (713 up et 773 down), valeurs
+proches de celles de l'article : 1477 DEGs dont 710 up et 767 down.
+
+\subsect{Sur l'analyse de \textit{T. gondii}}\label{Resultat_gondii}
+
+Contrairement à l'article \textit{S. aureus}, les paramètres
+utilisés lors de la quantification et de l'analyse différentielle
+sont peu détaillés dans l'article \textit{T. gondii}.
+Nous avons donc testé plusieurs configurations afin de comprendre
+l'influence de ces paramètres sur les résultats obtenus.
+
+Pour comparer nos résultats à ceux de l'article, nous avons
+considéré les quatre catégories principales de DETs :
+les transcrits surexprimés et sous-exprimés à J11 et J33. Pour chaque catégorie $i$, $N_i^{\mathrm{article}}$
+désigne le nombre de DETs publié et
+$N_i^{\mathrm{repro}}$ le nombre obtenu lors de
+notre reproduction.
+
+Nous avons utilisé deux mesures d'erreur complémentaires.
+La première étant la moyenne des erreurs relatives
+absolues (MAPE, \textit{Mean Absolute Percentage Error}) :
+
+\[
+E_{\mathrm{moy}} =
+\frac{100}{4}
+\sum_{i=1}^{4}
+\frac{|N_i^{\mathrm{repro}}-N_i^{\mathrm{article}}|}
+{N_i^{\mathrm{article}}}.
+\]
+
+Cette mesure accorde la même importance aux quatre catégories, quel que soit le nombre de transcrits qu'elles contiennent. 
+Une différence de quelques transcrits dans une petite catégorie peut donc fortement augmenter l'erreur.
+
+Nous avons donc également calculé une erreur relative globale,
+pondérée par les effectifs de l'article :
+
+\[
+E_{\mathrm{glob}} =
+100 \times
+\frac{\sum_{i=1}^{4}
+|N_i^{\mathrm{repro}}-N_i^{\mathrm{article}}|}
+{\sum_{i=1}^{4}N_i^{\mathrm{article}}}.
+\]
+
+Cette seconde mesure permet d'évaluer l'écart total des
+effectifs sans que les surestimations et les sous-estimations
+se compensent. En revanche, elle accorde davantage de poids
+aux catégories contenant le plus de transcrits.
+
+Les deux erreurs sont calculées sur les quatre catégories
+principales, sans inclure les intersections du diagramme
+de Venn, afin de ne pas compter plusieurs fois les mêmes écarts.
+
+\subsubsection{Influence des paramètres de Salmon et du modèle statistique}
+
+L'article ne précise pas les arguments utilisés lors de la
+quantification avec Salmon. Nous avons donc testé plusieurs
+combinaisons de paramètres.
+
+L'argument \texttt{--gcBias} permet de corriger les biais liés
+à la composition en GC des fragments, tandis que
+\texttt{--seqBias} prend en compte les biais liés aux séquences.
+L'argument \texttt{--validateMappings} permet de vérifier plus
+précisément les correspondances entre les lectures et les
+transcrits candidats. Cette dernière option correspond déjà
+au comportement par défaut de Salmon 1.2.0.
+
+Nous avons également comparé un modèle DESeq2 global regroupant
+les 12 échantillons à deux modèles indépendants, ajustés
+séparément sur les six échantillons de chaque stade de l'infection.
+
+\begin{table}[H]
+\centering
+\caption{Comparaison des effectifs de DETs selon les paramètres
+de Salmon et le modèle statistique. Les deux erreurs sont
+exprimées en pourcentage.}
+\label{tab:salmon_params}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{lrrrrcrr}
+\toprule
+Arguments & J11 & J11 & J33 & J33 & Communs
+& $E_{\mathrm{moy}}$ & $E_{\mathrm{glob}}$ \\
+Salmon & UP & DOWN & UP & DOWN & UP/DOWN
+& (\%) & (\%) \\
+\midrule
+Article & 789 & 147 & 1908 & 173 & 618/6 & -- & -- \\
+\midrule
+\multicolumn{8}{l}{\textit{Modèles séparés (6 échantillons par stade)}} \\
+
+GC + V & 806 & 145 & 1964 & 171 & 634/7
+& 1,90 & 2,55 \\
+
+Seq + V & 793 & 133 & 1967 & 172 & 629/5
+& 3,43 & 2,59 \\
+
+Seq + GC & 815 & 155 & 1948 & 155 & 637/4
+& 5,31 & 3,05 \\
+
+Seq + GC + V & 814 & 154 & 1951 & 152 & 638/4
+& 5,58 & 3,18 \\
+
+\midrule
+\multicolumn{8}{l}{\textit{Modèle global (12 échantillons)}} \\
+
+GC + V & 965 & 168 & 1918 & 209 & 790/12
+& 14,48 & 8,05 \\
+
+Seq + V & 950 & 165 & 1904 & 206 & 777/12
+& 12,98 & 7,16 \\
+
+Seq + GC & 958 & 154 & 1885 & 206 & 787/9
+& 11,62 & 7,69 \\
+
+Seq + GC + V & 962 & 153 & 1884 & 204 & 784/8
+& 11,30 & 7,76 \\
+
+\midrule
+\multicolumn{8}{l}{\textit{Reproduction indépendante}} \\
+
+\textbf{EXP05} & \textbf{795} & \textbf{150}
+& \textbf{1908} & \textbf{169} & \textbf{620/5}
+& \textbf{1,28} & \textbf{0,43} \\
+
+\bottomrule
+\end{tabular}
+
+\smallskip
+
+\begin{minipage}{0.95\linewidth}
+\scriptsize
+GC : \texttt{--gcBias} ;
+Seq : \texttt{--seqBias} ;
+V : \texttt{--validateMappings}.
+EXP05 utilise un index sans decoys, sans correction explicite
+des biais GC et de séquence, et deux modèles statistiques
+indépendants avec import direct des comptages estimés.
+\end{minipage}
+\end{table}
+
+Les résultats du tableau~\ref{tab:salmon_params} montrent
+que les modèles séparés donnent des effectifs plus proches
+de ceux de l'article pour toutes les combinaisons testées.
+
+Parmi les configurations testant les arguments de Salmon,
+la combinaison \texttt{--gcBias --validateMappings}
+associée à des modèles séparés donne les meilleurs résultats,
+avec une erreur relative moyenne de 1,90\,\% et une erreur
+globale de 2,55\,\%.
+
+Les écarts restent néanmoins importants selon les paramètres utilisés. 
+Nous avons donc réalisé une reproduction indépendante pour examiner l'influence 
+de la méthode d'importation des comptages et des paramètres de \texttt{DESeq2}.
+
+
+\subsubsection{Analyse de sensibilité et choix de la configuration finale}
+
+Les premiers tests portaient principalement sur les arguments
+de Salmon et le choix du modèle statistique. Nous avons ensuite
+réalisé une reproduction indépendante, en nous rapprochant
+davantage de la référence et de l'environnement logiciel
+décrits dans l'article, tout en étudiant différentes méthodes
+de normalisation et d'analyse différentielle. Notre configuration initiale, utilisant un modèle global
+sur les douze échantillons, présentait une erreur globale
+de 9,12\,\%.
+
+Nous avons organisé cette étude en 13 étapes expérimentales
+(EXP01 à EXP13). Certaines visent à améliorer la concordance
+avec l'article, tandis que d'autres cherchent à expliquer les
+différences restantes ou à vérifier la stabilité des résultats.
+
+Afin de comparer non seulement les effectifs mais également
+les identifiants des DETs, nous avons utilisé la similarité
+de Jaccard :
+
+\[
+J(A,B)=\frac{|A\cap B|}{|A\cup B|}
+\]
+
+où $A$ et $B$ représentent respectivement les ensembles de
+transcrits publiés et retrouvés. Nous calculons la moyenne
+du Jaccard sur les quatre catégories principales de DETs.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Synthèse des étapes expérimentales de la reproduction
+indépendante.}
+\label{tab:experiments}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}lp{0.29\linewidth}X@{}}
+\toprule
+Exp. & Objectif & Résultat principal \\
+\midrule
+
+01 & Comparaison avec les données publiées
+& Évaluation de la concordance des identifiants. \\
+
+02 & Séparation des modèles J11 et J33
+& Réduction de l'erreur globale de 9,12 à 0,76\,\%. \\
+
+03 & Normalisation et importation des comptages
+& Meilleure concordance avec les comptages directs,
+sans correction par la longueur. \\
+
+04 & Analyse sous R 3.4.1 et DESeq2 1.16.1
+& Erreur globale : 0,46\,\% ;
+Jaccard : 98,46\,\%. \\
+
+\rowcolor{pale}
+\textbf{05} & \textbf{Environnement R 3.6.1 et DESeq2 1.26.0}
+& \textbf{Erreur globale : 0,43\,\% ;
+Jaccard : 98,45\,\%. Configuration retenue.} \\
+
+06 & Influence du filtre de Cook
+& Sa désactivation augmente fortement le nombre de DETs. \\
+
+07 & Recherche des transcrits absents
+& Trois identifiants absents en raison de séquences identiques. \\
+
+08 & Analyse des transcrits représentants
+& Identification des séquences conservées par Salmon. \\
+
+09 & Conservation des doublons Salmon
+& Diminution du Jaccard à 92,82\,\%. \\
+
+10 & Vérification du prétraitement
+& Pas de second trimming : lectures déjà nettoyées.
+Pas de nouvelle analyse différentielle. \\
+
+11 & Régularisation des log2FC
+& Jaccard de 42,98\,\% avec beta prior et
+23,47\,\% avec shrinkage normal. \\
+
+12 & Pré-filtrage des faibles comptages
+& Jaccard compris entre 78,42 et 85,51\,\%
+selon le filtre. \\
+
+13 & Répétabilité de Salmon
+& 1,12\,\% des comptages arrondis diffèrent
+lors d'une seconde quantification d'un échantillon. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La séparation des modèles statistiques permet d'estimer
+indépendamment les facteurs de normalisation et les dispersions
+à chaque stade de l'infection. Cette amélioration est également
+observée dans les expériences du tableau~\ref{tab:salmon_params}.
+
+À partir des mêmes quantifications, importer directement les comptages, sans correction par la longueur effective,
+fait passer l'indice de Jaccard moyen de 95,13\,\% à 98,45\,\% et l'erreur globale de 0,63\,\% à 0,43\,\%.
+
+La configuration finale EXP05 regroupe les paramètres retenus
+à l'issue de nos différentes expériences
+(Tableau~\ref{tab:exp05_config}).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\caption{Configuration finale retenue pour la reproduction EXP05.}
+\label{tab:exp05_config}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Paramètre & Configuration EXP05 \\
+\midrule
+Référence & Transcriptome murin Ensembl Release 100 (GRCm38) \\
+Prétraitement & Lectures déjà nettoyées, pas de second trimming \\
+Salmon & Version 1.2.0 \\
+Index & \texttt{-k 31 -p 4}, sans decoys \\
+Quantification & Paired-end, \texttt{-l A -p 8} \\
+Correction des biais & Sans \texttt{--gcBias} ni \texttt{--seqBias} \\
+Validation des alignements & Comportement par défaut de Salmon 1.2.0 \\
+Doublons & Gestion par défaut de Salmon \\
+Environnement & R 3.6.1, DESeq2 1.26.0, tximport 1.14.2 \\
+Importation & \texttt{txOut = TRUE}, comptages estimés
+(\texttt{NumReads}) arrondis \\
+Normalisation & Facteurs de taille DESeq2,
+sans correction par la longueur effective \\
+Modèle statistique & Deux modèles indépendants, un pour J11
+et un pour J33 (\texttt{\textasciitilde{} infection}) \\
+Pré-filtrage & Aucun \\
+Filtrage indépendant & Activé (\texttt{alpha = 0.05}) \\
+Distance de Cook & Filtre par défaut conservé \\
+Fold changes & Sans beta prior ni shrinkage \\
+Sélection des DETs & $p_{\mathrm{adj}} < 0{,}05$ et
+$|\log_2FC| > 1{,}5$ \\
+\midrule
+\rowcolor{pale}
+\textbf{Erreur globale} & \textbf{0,43\,\%} \\
+\rowcolor{pale}
+\textbf{MAPE} & \textbf{1,28\,\%} \\
+\rowcolor{pale}
+\textbf{Jaccard moyen} & \textbf{98,45\,\%} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+EXP05 a été préférée à EXP04 car son environnement logiciel
+est plus cohérent avec les informations disponibles dans
+l'article. Elle présente également une erreur globale
+légèrement plus faible, pour un indice de Jaccard très proche.
+
+Les différences observées avec les autres configurations
+ne peuvent cependant pas être attribuées uniquement aux
+arguments de Salmon, car la référence utilisée, la méthode
+d'importation des comptages et l'environnement statistique
+peuvent également différer selon les expériences.
+
+\subsubsection{Comparaison quantitative avec l'article}
+
+Avec EXP05, nous obtenons 945 DETs à J11 contre 936 dans
+l'article, et 2077 DETs à J33 contre 2081. La somme des
+écarts absolus entre les quatre effectifs est de 13,
+pour 3017 occurrences publiées. L'erreur globale est
+donc de 0,43\,\%, contre une MAPE de 1,28\,\%.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{quantitative_validation.pdf}
+    \caption{Comparaison quantitative avec les résultats publiés.
+    \textbf{A.} Effectifs de DETs obtenus avec les différentes
+    configurations.
+    \textbf{B.} Comparaison des deux mesures d'erreur.
+    \textbf{C.} Évolution de l'erreur globale au cours des
+    principales expériences.
+    \textbf{D.} Similarité de Jaccard par catégorie pour EXP05.}
+    \label{fig:quantitative_validation}
+\end{figure}
+
+Au-delà des effectifs, nous retrouvons 3005 des 3017
+occurrences publiées avec la même direction de régulation,
+contre 12 manquantes et 17 supplémentaires.
+La similarité moyenne de Jaccard atteint 98,45\,\%,
+avec une précision de 99,44\,\%, un rappel de 99,60\,\%
+et un F1-score de 99,52\,\%.
+
+La figure~\ref{fig:quantitative_validation} montre que
+la configuration EXP05 présente une erreur plus faible
+que les autres configurations comparées, quelle que soit
+la mesure d'erreur utilisée.
+
+Les métriques et les graphiques ont été régénérés sur
+une nouvelle machine virtuelle à partir des résultats
+sauvegardés sur GitHub. Les mêmes valeurs ont été retrouvées,
+ce qui confirme la reproductibilité de notre procédure
+de validation quantitative. Le script Python et ses
+dépendances sont également fournis dans le dépôt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.56\textwidth]{Venn_Fig2B_EXP05.png}
+    \caption{Reproduction du diagramme de Venn de l'article
+    avec la configuration EXP05, en réutilisant le code
+    de visualisation du pipeline collectif.}
+    \label{fig:venn_exp05}
+\end{figure}
+
+Le diagramme de Venn (Figure~\ref{fig:venn_exp05}) permet
+de retrouver les principales observations de l'article,
+notamment un nombre plus important de DETs lors de la phase
+chronique et une majorité de transcrits surexprimés.
+
+Nous retrouvons également 620 transcrits surexprimés communs
+aux deux phases, contre 618 dans l'article, et 5 transcrits
+sous-exprimés communs, contre 6.
+
+Malgré une erreur globale inférieure à 1\,\%, seules cinq
+des huit catégories et intersections comparées dans le
+diagramme de Venn respectent individuellement ce seuil.
+En particulier, pour les transcrits sous-exprimés communs,
+un écart d'un seul transcrit représente une erreur
+relative de 16,67\,\%.
+
+Enfin, la comparaison des log2FC sur les DETs significatifs
+communs donne des corrélations de Pearson de 0,999997
+à J11 ($n=934$) et 0,999994 à J33 ($n=2071$).
+Les erreurs absolues moyennes sur les log2FC sont
+respectivement de 0,000648 et 0,001050.
+
+\subsubsection{Origine des différences résiduelles}
+
+L'analyse des transcrits manquants montre que trois identifiants
+publiés sont absents des quantifications en raison de la gestion
+des séquences identiques par Salmon. Leur conservation avec
+\texttt{--keepDuplicates} dégrade cependant la concordance
+globale (EXP09).
+
+Le transcrit associé à \textit{Gpm6b}, sous-exprimé aux deux
+stades dans l'article, n'est pas sélectionné à J33 dans notre
+reproduction. Son expression est concentrée dans un seul
+échantillon contrôle, dont la distance de Cook atteint 35,23
+pour un seuil de 18. La désactivation de ce filtre permet
+de retrouver ce transcrit, mais augmente le nombre de DETs
+à J33 à 2251 dans l'environnement EXP04, contre 2081 dans
+l'article. Nous avons donc conservé le filtre.
+
+Enfin, EXP13 montre que deux quantifications réalisées avec
+les mêmes paramètres peuvent produire de faibles différences
+numériques. L'effet de cette variabilité sur l'analyse
+différentielle complète n'a cependant pas été évalué.
+
+\sect{Conclusion}
+Cette étude visait à évaluer la reproductibilité de deux analyses RNA-seq publiées à partir des seules informations 
+disponibles dans les articles et leurs dépôts de données. Dans les deux cas, nous avons retrouvé les conclusions 
+principales des auteurs, mais pas à l'identique, et les écarts s'expliquent surtout par des informations manquantes 
+ou ambiguës.
+
+Pour l'article \textit{S. aureus}, la méthode était suffisamment détaillée pour que notre pipeline Nextflow retrouve 
+1~350 DEGs en commun avec l'article, dont 99,1\,\% avec la même direction de régulation, et une forte corrélation de Spearman
+sur les log2FC. Les écarts restants (12 gènes inversement régulés, gènes proches du seuil) semblent liés à des 
+ différences de comptages, sans que nous ayons pu en identifier la cause avec certitude.
+
+Pour l'article \textit{T. gondii}, les paramètres de quantification et d'analyse différentielle étaient peu précisés. 
+Notre analyse de sensibilité montre que ces choix pèsent fortement: séparer les modèles statistiques par stade a fait 
+chuter l'erreur globale de 9,12\,\% à 0,76\,\%, et l'importation directe des comptages l'a encore réduite. La configuration 
+finale (EXP05) obtient 945 DETs à J11 et 2~077 à J33, contre 936 et 2~081 dans l'article, avec une erreur globale de 
+0,43\,\% et un indice de Jaccard moyen de 98,45\,\%.
+
+Notre travail comporte des limites : l'effet des \textit{decoys} n'a pas été isolé, certaines configurations diffèrent sur 
+plusieurs paramètres à la fois, et la variabilité de \texttt{Salmon} (EXP13) n'a pas été propagée jusqu'à l'analyse 
+différentielle.
+La validation quantitative d'EXP05 a été reproduite sur
+une nouvelle machine à partir des résultats sauvegardés.
+En revanche, son intégration complète au pipeline Nextflow
+collectif reste à valider.
+
+Ces résultats montrent que la disponibilité des données
+ne suffit pas à garantir la reproductibilité d'une analyse.
+La documentation des paramètres, des références et des
+versions logicielles est également essentielle. C'est pourquoi nous mettons à disposition sur GitHub nos 
+pipelines Nextflow, nos images Docker et nos scripts de validation, afin que notre analyse puisse être reproduite par 
+une personne tierce.
+
+\newpage
+
+\printbibliography[heading=bibintoc, title={Bibliographie}]
+
+\appendix
+\section*{Annexe}
+\addcontentsline{toc}{section}{Annexe}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{cmp_confusion.png}
+    \caption{Matrice de confusion des DEGs identifié par rapport à celle du papier}
+    \label{ann:cmp_confusion}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{cmp_counts_delta_cpm.png}
+    \caption{Boxplot de comparaison CPM}
+    \label{ann:cmp_comparaison_cpm}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{cmp_box_delta.png}
+    \caption{Boxplot des Log2FC}
+    \label{ann:boxplotlog2fc}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{cmp_scatter.png}
+    \caption{Boxplot: Log2FC}
+    \label{ann:scatterplo}
+\end{figure}
+
+
+\end{document}

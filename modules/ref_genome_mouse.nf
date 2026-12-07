@@ -6,29 +6,15 @@ process REF_GENOME_MOUSE {
     publishDir "${params.outdir}/reference_files", mode: 'copy'
 
     output:
-    path "gentrome.fa.gz", emit: gentrome
-    path "decoys.txt", emit: decoy
+    path "mouse_transcripts.fa.gz", emit: transcripts
 
     script:
     """
-    # Download the mouse transcriptome, not the parasite!
     curl -fL --retry 3 \\
         "http://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M25/gencode.vM25.transcripts.fa.gz" \\
-        -o mouse_transcript.fa.gz
-    
-    curl -fL --retry 3 \\
-        "http://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M25/GRCm38.primary_assembly.genome.fa.gz" \\
-        -o mouse_genome.fa.gz
-    
-    grep "^>" <(gunzip -c mouse_genome.fa.gz) | cut -d " " -f 1 > decoys.txt
-    
-    sed -i.bak -e 's/>//g' decoys.txt   
+        -o mouse_transcripts.fa.gz
 
-    cat mouse_transcript.fa.gz mouse_genome.fa.gz > gentrome.fa.gz
-
-    test -s mouse_transcript.fa.gz
-    test -s mouse_genome.fa.gz
-    test -s decoys.txt
-    test -s gentrome.fa.gz
+    gunzip -t mouse_transcripts.fa.gz
+    test -s mouse_transcripts.fa.gz
     """
 }
