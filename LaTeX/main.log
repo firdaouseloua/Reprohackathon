@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.6)  7 DEC 2026 16:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.6)  7 DEC 2026 16:16
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1107,29 +1107,29 @@ File: full1.png Graphic file (type png)
 Package pdftex.def Info: full1.png  used on input line 360.
 (pdftex.def)             Requested size: 483.69687pt x 272.07462pt.
 
-Overfull \hbox (470.19891pt too wide) in paragraph at lines 371--374
+Overfull \hbox (470.19891pt too wide) in paragraph at lines 374--377
 []\T1/lmr/m/n/10 (-20) LAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
  []
 
 [7 <./full1.png (PNG copy)>]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 448.
+(Font)              <8> on input line 451.
  [8{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}]
-Underfull \hbox (badness 3679) in paragraph at lines 609--609
+Underfull \hbox (badness 3679) in paragraph at lines 612--612
 []|\T1/lmr/m/n/8 (+20) Normalisation et im-por-ta-tion des
  []
 
 [9]
-<Venn_Fig2B_EXP05.png, id=228, 843.15pt x 602.25pt>
+<Venn_Fig2B_EXP05.png, id=230, 843.15pt x 602.25pt>
 File: Venn_Fig2B_EXP05.png Graphic file (type png)
 <use Venn_Fig2B_EXP05.png>
-Package pdftex.def Info: Venn_Fig2B_EXP05.png  used on input line 706.
+Package pdftex.def Info: Venn_Fig2B_EXP05.png  used on input line 709.
 (pdftex.def)             Requested size: 270.86906pt x 193.47748pt.
  [10 <./Venn_Fig2B_EXP05.png (PNG copy)>] [11]
-<cmp_confusion.png, id=245, 361.35pt x 325.215pt>
+<cmp_confusion.png, id=247, 361.35pt x 325.215pt>
 File: cmp_confusion.png Graphic file (type png)
 <use cmp_confusion.png>
-Package pdftex.def Info: cmp_confusion.png  used on input line 770.
+Package pdftex.def Info: cmp_confusion.png  used on input line 773.
 (pdftex.def)             Requested size: 483.69687pt x 435.3293pt.
  [12 <./cmp_confusion.png (PNG copy)>] (./main.aux)
  ***********
@@ -1145,16 +1145,16 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 Here is how much of TeX's memory you used:
  44013 strings out of 474222
  973527 string characters out of 5748733
- 1946975 words of memory out of 5000000
+ 1945975 words of memory out of 5000000
  65330 multiletter control sequences out of 15000+600000
  669968 words of font info for 210 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  99i,12n,101p,1209b,3184s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx9.pfb></usr/share/texmf/fonts/type1/public/lm/lmbxi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmcsc10.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi5.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi7.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi9.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr5.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri12.pfb></usr/share/texmf/fonts/type1/public/lm/lmri8.pfb></usr/share/texmf/fonts/type1/public/lm/lmri9.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy7.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt8.pfb>
-Output written on main.pdf (12 pages, 2930516 bytes).
+Output written on main.pdf (12 pages, 2930799 bytes).
 PDF statistics:
- 394 PDF objects out of 1000 (max. 8388607)
- 309 compressed objects within 4 object streams
+ 396 PDF objects out of 1000 (max. 8388607)
+ 311 compressed objects within 4 object streams
  54 named destinations out of 1000 (max. 500000)
  60632 words of extra memory for PDF output out of 61914 (max. 10000000)
 

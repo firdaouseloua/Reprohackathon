@@ -12,10 +12,10 @@
 \contentsline {section}{\numberline {3}\textcolor {navy}{Résultats}}{6}{section.3}%
 \contentsline {subsection}{\numberline {3.1}\textcolor {navy}{Sur l'analyse de \textit {S. aureus}}}{6}{subsection.3.1}%
 \contentsline {subsubsection}{\numberline {3.1.1}Figure reproduite}{7}{subsubsection.3.1.1}%
-\contentsline {subsection}{\numberline {3.2}\textcolor {navy}{Sur l'analyse de \textit {T. gondii}}}{7}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.2}\textcolor {navy}{Sur l'analyse de \textit {T. gondii}}}{8}{subsection.3.2}%
 \contentsline {subsubsection}{\numberline {3.2.1}Influence des paramètres de Salmon et du modèle statistique}{8}{subsubsection.3.2.1}%
 \contentsline {subsubsection}{\numberline {3.2.2}Analyse de sensibilité et choix de la configuration finale}{9}{subsubsection.3.2.2}%
-\contentsline {subsubsection}{\numberline {3.2.3}Comparaison quantitative avec l'article}{9}{subsubsection.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.2.3}Comparaison quantitative avec l'article}{10}{subsubsection.3.2.3}%
 \contentsline {subsubsection}{\numberline {3.2.4}Origine des différences résiduelles}{11}{subsubsection.3.2.4}%
 \contentsline {section}{\numberline {4}\textcolor {navy}{Conclusion}}{11}{section.4}%
 \contentsline {section}{Bibliographie}{12}{section*.14}%
