@@ -1,5 +1,5 @@
 process RUN_DESEQ2 {
-    container 'ottarein/deseq2:1.16.1'
+    container 'ottarein/deseq2:1.26.0'
     publishDir "${params.outdir}/deseq2", mode: 'copy'
 
     input:
