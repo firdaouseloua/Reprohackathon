@@ -3,8 +3,6 @@ process BOWTIE_INDEX {
     container 'ottarein/bowtie:0.12.7'
     tag "CP000253.1"
 
-    publishDir "${params.outdir}/bw_index", mode: 'copy'
-
     input:
     path genome
 
