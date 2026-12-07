@@ -1,164 +1,63 @@
-# Reprohackathon
+# Reprohackathon – RNA-seq reproducibility
 
-This project was developed as part of our M2 BIBS-IA workflow course.
+Master 2 BIBS-IA – Université Paris-Saclay – 2026/2027
 
-The objective is to reproduce parts of two published RNA-Seq studies using Nextflow and Docker. We wanted to make the analyses reproducible and easier to run without having to manually install every bioinformatics tool.
+## 1. Project objectives
 
-Both pipelines share the same `main.nf` and `nextflow.config`. The workflow to execute is selected using the study accession.
+The aim of this project is to investigate the reproducibility
+of two published RNA-seq studies using Nextflow and Docker.
 
-## 1. Biological context and objectives
+Besides reproducing the published figures, we investigated
+how different methodological choices affect the final results.
 
-### Pipeline 1 - Staphylococcus aureus
-
-Based on a study published in Nature Communications (2020) about intracellular S. aureus persister cells.
-
-The objective is to study the changes in gene expression associated with bacterial persistence after antibiotic treatment.
-
-We aim to reproduce:
-
-- Figure 3c: MA-plot of genes related to translation.
-- Supplementary Figure 3: MA-plot of the complete dataset.
-
-Study accession: `PRJNA586837`
-
-### Pipeline 2 - Toxoplasma gondii
-
-Based on a study published in Frontiers in Microbiology (2020) about the response of the mouse brain to Toxoplasma gondii infection.
-
-The objective is to study changes in the host transcriptome following infection.
-
-We aim to reproduce:
-
-- Figure 2B: Venn diagram of differentially expressed transcripts.
-
-Study accession: `PRJNA483261`
-
-## 2. Team and task distribution
-
-The project is divided between four people. Each person is responsible for similar steps in both pipelines.
-
-| Person | Pipeline 1: S. aureus | Pipeline 2: T. gondii |
+| Study | BioProject | Target figures |
 |---|---|---|
-| Franck | Metadata, FASTQ download and Cutadapt | Metadata, FASTQ download and Trimmomatic |
-| Firdaous | Reference genome, Bowtie indexing and mapping | Mouse transcriptome, annotations, Salmon indexing and reference validation |
-| Klervi | Samtools, featureCounts and count preparation | Salmon quantification and count preparation |
-| Eloise | DESeq2, MA-plots and DEG analysis | DESeq2, Venn diagram and DET analysis |
+| Staphylococcus aureus persisters | PRJNA586837 | Figure 3c and Supplementary Figure 3 |
+| Mouse brain response to Toxoplasma gondii infection | PRJNA483261 | Figure 2B |
 
-## 3. Workflow overview
+### References
 
-### Pipeline 1
+- Peyrusson et al. (2020), Intracellular Staphylococcus aureus
+  persisters upon antibiotic exposure.
+- Hu et al. (2020), Transcriptomic Profiling of Mouse Brain
+  During Acute and Chronic Infections by Toxoplasma gondii Oocysts.
+  https://doi.org/10.3389/fmicb.2020.570903
 
-```text
-Metadata
-    |
-FASTQ download
-    |
-FastQC
-    |
-Cutadapt
-    |
-Bowtie alignment <--- Reference genome + Bowtie index
-    |
-Samtools
-    |
-featureCounts <--- Genome annotations
-    |
-DESeq2
-    |
-MA-plots
-```
+## 2. Team
 
-Bowtie and Samtools can be combined to avoid storing large intermediate SAM files.
+| Member | Pipeline 1 | Pipeline 2 |
+|---|---|---|
+| Franck Pan | Metadata, FASTQ download and preprocessing | FASTQ download, preprocessing and Salmon parameter tests |
+| Firdaous Elouadi | Reference preparation, Bowtie indexing and mapping | Reference preparation, Salmon indexing, independent reproduction and quantitative validation |
+| Klervi Inizan | Samtools, featureCounts and count preparation | Salmon quantification |
+| Eloïse Dubois-Delaloge | DESeq2, DEG analysis and MA-plots | DESeq2, DET analysis and Venn diagram |
 
-### Pipeline 2
+## 3. Repository organization
 
-```text
-Metadata
-    |
-FASTQ download
-    |
-FastQC
-    |
-Trimmomatic
-    |
-Salmon quantification <--- Mouse transcriptome + Salmon index
-    |
-Count preparation
-    |
-DESeq2
-    |
-Venn diagram
-```
+Both pipelines share a common Nextflow entry point
+and configuration.
 
-The mouse annotations are also downloaded and checked against the reference transcriptome.
+- `main.nf`: workflow entry point.
+- `nextflow.config`: shared execution parameters.
+- `modules/`: bioinformatics processes and Dockerfiles.
+- `reproduction_results/pipeline2/`: independent EXP05 results.
 
-A transcript-to-gene correspondence table (`tx2gene.tsv`) is generated and made available for downstream analysis.
+The independent experiments and their scripts are available
+on the `firdaous-pipeline2-reproduction` branch.
 
-These diagrams represent the intended complete workflows.
-
-## 4. Repository structure
-
-Both pipelines use a common entry point and configuration.
-
-```text
-Reprohackathon/
-├── main.nf
-├── nextflow.config
-├── README.md
-├── .gitignore
-├── modules/
-│   ├── fastq-dl/
-│   ├── fastqc/
-│   ├── cutadapt/
-│   ├── bowtie/
-│   ├── samtools/
-│   ├── subread/
-│   ├── salmon/
-│   │   ├── salmon_index.nf
-│   │   └── quantification.nf
-│   ├── deseq2/
-│   ├── Dockerfile.reference
-│   ├── download_genome_ann.nf
-│   ├── download_transcriptome.nf
-│   ├── download_mouse_annotation.nf
-│   └── build_tx2gene.nf
-├── scripts/
-│   └── build_tx2gene.py
-└── tests/
-    ├── test_annotation.nf
-    └── test_reference.nf
-```
-
-- `main.nf`: selects and connects the processes for each study.
-- `nextflow.config`: contains the common parameters and execution settings.
-- `modules/`: contains the different Nextflow processes and Dockerfiles.
-- `scripts/`: contains additional scripts used by the workflow.
-- `tests/`: contains smaller workflows to test specific steps independently.
-
-The Trimmomatic module will be added during the remaining integration.
-
-## 5. Requirements
-
-The workflows were developed and tested on an IFB virtual machine running Ubuntu.
-
-The main requirements are:
+## 4. Requirements
 
 - Git
-- Java 21
+- Java
 - Nextflow
 - Docker
-- Internet access to download the data and Docker images
+- Internet access
+- Sufficient disk space for RNA-seq data and intermediate files
 
-Versions used during our reference preparation tests:
+The workflows were developed and tested on Ubuntu virtual
+machines provided by IFB.
 
-| Tool | Version |
-|---|---|
-| Java | 21 |
-| Nextflow | 26.10.7 |
-| Salmon | 1.2.0 |
-| Bowtie | 0.12.7 |
-
-Check that the required tools are available:
+Check your environment:
 
 ```bash
 java -version
@@ -166,226 +65,255 @@ nextflow -version
 docker --version
 ```
 
-## 6. How to run the workflows
+## 5. Running the collective workflows
 
-### Clone the repository
+Clone the repository:
 
 ```bash
 git clone https://github.com/firdaouseloua/Reprohackathon.git
 cd Reprohackathon
 ```
 
-### Build the custom Docker images
-
-Some processes use our own Docker images.
-
-```bash
-docker build -t reprohack-reference:1.0 \
-    -f modules/Dockerfile.reference modules/
-
-docker build -t reprohack-bowtie-samtools:1.0 \
-    -f modules/bowtie/Dockerfile.combined modules/bowtie/
-```
-
-### Pipeline 1
+### Pipeline 1 – S. aureus
 
 ```bash
 nextflow run main.nf \
     --study_accession PRJNA586837 \
     --outdir results/pipeline1 \
-    --cpus 4
+    --cpus 8 \
+    -resume
 ```
 
-### Pipeline 2
+Main analysis steps:
+
+- Metadata and FASTQ download
+- FastQC and preprocessing
+- Reference genome CP000253.1
+- Bowtie 0.12.7 indexing and alignment
+- BAM sorting and indexing with Samtools
+- Gene counting with featureCounts
+
+Differential expression analysis and MA-plot generation
+are additional downstream analysis steps.
+
+### Pipeline 2 – T. gondii
 
 ```bash
 nextflow run main.nf \
     --study_accession PRJNA483261 \
     --outdir results/pipeline2 \
-    --cpus 4
+    --cpus 8 \
+    -resume
 ```
 
-### Main parameters
+Main analysis steps:
 
-| Parameter | Description |
+- Metadata and FASTQ download
+- FastQC
+- Mouse reference preparation
+- Salmon indexing and transcript quantification
+- Differential expression analysis with DESeq2
+- Venn diagram generation
+
+The collective pipeline uses the GENCODE M25 mouse reference
+with genomic decoy sequences.
+
+Salmon 1.2.0 is used with the following options:
+
+- `--gcBias`
+- `--seqBias`
+- `--validateMappings`
+
+Trimmomatic is implemented but is not executed in the
+current Pipeline 2 workflow because the available reads
+are already trimmed.
+
+## 6. Reproduction results
+
+### Pipeline 1 – S. aureus
+
+The supplementary results of the article were used
+as the reference for quantitative comparison.
+
+| Metric | Result |
+|---|---:|
+| Published DEGs in the supplementary table | 1479 |
+| Reproduced DEGs | 1484 |
+| Common DEGs | 1350 |
+| DEGs found only in our reproduction | 134 |
+| DEGs found only in the article | 129 |
+| Direction agreement among common DEGs | 99.1% |
+| Pearson correlation of log2FC | 0.921 |
+| Spearman correlation of log2FC | 0.927 |
+
+The control replicate R3 showed a lower mapping rate
+than the other samples (36.05%).
+
+### Pipeline 2 – T. gondii
+
+Several Salmon parameter combinations and statistical
+models were compared.
+
+The best result among these parameter tests was obtained
+using `--gcBias --validateMappings` and separate DESeq2
+models for each infection stage.
+
+An independent reproduction was also carried out to
+investigate additional methodological choices.
+
+This analysis was organized into 13 experimental steps,
+including sensitivity analyses and diagnostic tests.
+
+The selected configuration is called EXP05.
+
+## 7. Independent reproduction – EXP05
+
+| Parameter | Selected configuration |
 |---|---|
-| `--study_accession` | Select the study and the corresponding workflow |
-| `--outdir` | Output directory |
-| `--cpus` | Number of CPUs available |
-| `--max_samples` | Limit the number of samples for testing |
-| `--meta_column` | Override the metadata column used for sample names |
-| `-resume` | Reuse previously completed processes |
+| Reference | Mouse transcriptome, Ensembl Release 100 |
+| Genome assembly | GRCm38 |
+| Salmon | 1.2.0 |
+| Index | k = 31, no decoys |
+| Quantification | Paired-end, `-l A -p 8` |
+| GC and sequence bias correction | Not explicitly enabled |
+| Mapping validation | Salmon default behavior |
+| Duplicate sequences | Default Salmon handling |
+| R | 3.6.1 |
+| DESeq2 | 1.26.0 |
+| tximport | 1.14.2 |
+| Count import | Rounded estimated counts, `txOut = TRUE` |
+| Normalization | DESeq2 size factors, no length offsets |
+| Statistical model | Separate models for D11 and D33 |
+| Pre-filtering | None |
+| Independent filtering | Enabled, `alpha = 0.05` |
+| Cook's distance filter | Enabled |
+| LFC shrinkage | Not applied |
+| Significance threshold | Adjusted p-value < 0.05 |
+| Fold change threshold | Absolute log2FC > 1.5 |
 
-By default, `max_samples = 0` means that all samples are selected.
+### Comparison with the article
 
-## 7. Reference data and technical choices
-
-### Pipeline 1
-
-- Organism: Staphylococcus aureus NCTC 8325
-- Reference accession: CP000253.1
-- Alignment tool: Bowtie
-- Counting tool: featureCounts
-
-The reference index is built once and reused for all samples.
-
-We also combined Bowtie alignment and Samtools sorting to reduce disk usage by avoiding large intermediate SAM files.
-
-### Pipeline 2
-
-For this study, we use the mouse transcriptome rather than the parasite transcriptome because we are interested in the host response to infection.
-
-| Parameter | Choice |
-|---|---|
-| Organism | Mus musculus |
-| Assembly | GRCm38 |
-| Database | Ensembl |
-| Release | 100 |
-| Reference type | cDNA |
-| Indexing tool | Salmon 1.2.0 |
-| K-mer size | 31 |
-
-The transcriptome and annotations come from the same Ensembl release.
-
-We use the complete GTF file, including chromosomes, patches, haplotypes and scaffolds.
-
-#### Reference validation
-
-During our first test, we noticed that 1,686 transcripts from the FASTA file were missing from the standard GTF annotation.
-
-After checking these transcripts, we found that the missing annotations included alternative regions of the genome.
-
-We therefore switched to the complete Ensembl GTF file without changing the transcriptome.
-
-| Validation | Standard GTF | Complete GTF |
+| Category | Published | EXP05 |
 |---|---:|---:|
-| Annotated transcripts | 142,699 | 144,778 |
-| FASTA transcripts | 119,414 | 119,414 |
-| Missing transcripts | 1,686 | 0 |
-| Gene ID mismatches | 0 | 0 |
+| D11 UP | 789 | 795 |
+| D11 DOWN | 147 | 150 |
+| D33 UP | 1908 | 1908 |
+| D33 DOWN | 173 | 169 |
+| Shared UP | 618 | 620 |
+| Shared DOWN | 6 | 5 |
+| D11 UP / D33 DOWN | 2 | 2 |
+| D11 DOWN / D33 UP | 2 | 2 |
 
-The final reference validation gave:
+### Quantitative validation
 
-- 119,414 transcripts with a gene correspondence.
-- 36,727 unique genes.
-- No missing transcripts.
-- No gene ID mismatches.
+Two complementary count error metrics were used:
 
-This validation is now included in the workflow through the `BUILD_TX2GENE` process.
+- MAPE: mean absolute percentage error across the four
+  main DET categories, giving equal weight to each category.
+- Weighted global error: sum of absolute count differences
+  divided by the total number of published DET occurrences.
 
-## 8. Testing
+Both metrics exclude the additional Venn intersections.
 
-Downloading and processing all samples can take a lot of time, so we added some options to test smaller parts of the project.
+| Metric | Best Salmon parameter test | EXP05 |
+|---|---:|---:|
+| MAPE | 1.9016% | 1.2784% |
+| Weighted global error | 2.5522% | 0.4309% |
+| Mean Jaccard similarity | Not evaluated | 98.4515% |
+| Precision | Not evaluated | 99.4375% |
+| Recall | Not evaluated | 99.6023% |
+| F1-score | Not evaluated | 99.5198% |
 
-### Preview a workflow
+EXP05 recovered 3005 of the 3017 published DET occurrences
+with the same direction of regulation.
 
-Check the workflow structure without executing the processes:
+Although the global count error is below 1%, not all
+individual categories satisfy this tolerance.
+
+### Reproduced Venn diagram
+
+![EXP05 Venn diagram](reproduction_results/pipeline2/Venn_Fig2B_EXP05.png)
+
+The figure reuses the visualization implementation
+developed for the collective pipeline.
+
+### Experimental analysis
+
+The experimental steps investigated:
+
+- Separate and global statistical models.
+- Count import and normalization methods.
+- Historical R and DESeq2 versions.
+- Cook's distance filtering.
+- Duplicate transcript sequences.
+- Fold change shrinkage.
+- Low-count pre-filtering.
+- Salmon repeatability.
+
+The scripts are available here:
+
+[Independent experiments](https://github.com/firdaouseloua/Reprohackathon/tree/firdaous-pipeline2-reproduction/experiments/pipeline2/reproduction_1pct)
+
+[EXP05 results and documentation](reproduction_results/pipeline2/)
+
+## 8. Regenerating the quantitative validation
+
+The quantitative analysis can be repeated directly from
+the saved transcript tables, without downloading FASTQ
+files or rerunning Salmon and DESeq2.
+
+Once the validation directory is available in the
+checked-out branch, run:
 
 ```bash
-nextflow run main.nf -preview \
-    --study_accession PRJNA586837 \
-    --max_samples 1
+cd reproduction_results/pipeline2/validation
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+pip install -r requirements.txt
+python quantitative_analysis.py
 ```
 
-```bash
-nextflow run main.nf -preview \
-    --study_accession PRJNA483261 \
-    --max_samples 1
-```
+Generated files:
 
-### Run with a limited number of samples
+- `quantitative_validation.pdf`
+- `quantitative_validation.png`
+- `error_comparison.tsv`
+- `identity_metrics.tsv`
 
-```bash
-nextflow run main.nf \
-    --study_accession PRJNA586837 \
-    --max_samples 1 \
-    --cpus 4 \
-    --outdir results/test_pipeline1 \
-    -resume
-```
+The EXP05 metrics are recalculated from the transcript
+identifiers. The other experimental counts are taken
+from previously recorded results.
 
-### Test the mouse annotations
+This validation was successfully repeated on a new IFB VM.
 
-```bash
-nextflow run tests/test_annotation.nf \
-    --outdir results/test_annotation
-```
+## 9. Limitations
 
-### Test the Pipeline 2 reference preparation
+The published methods do not provide all the parameters
+required for an exact reproduction.
 
-```bash
-nextflow run tests/test_reference.nf \
-    --outdir results/test_reference \
-    --cpus 4 \
-    -resume
-```
+For Pipeline 2, the influence of the reference and decoy
+sequences was not evaluated independently.
 
-This test runs four processes:
+Repeated Salmon quantification of one sample showed
+small numerical differences. Their impact on the final
+differential expression analysis was not evaluated.
 
-- `DOWNLOAD_TRANSCRIPTOME`
-- `DOWNLOAD_MOUSE_ANNOTATION`
-- `SALMON_INDEX`
-- `BUILD_TX2GENE`
+The exact provenance of the EXP05 reference FASTA
+could not be fully verified.
 
-All four processes were successfully tested on the IFB VM.
+EXP05 is an independent experimental configuration.
+Its complete integration into the collective Nextflow
+workflow remains to be validated.
 
-## 9. Results and outputs
-
-The output directory depends on the selected pipeline.
-
-For example, the Pipeline 2 reference test produces:
-
-```text
-results/test_reference/
-├── reference/
-│   ├── transcripts.fa
-│   ├── mouse_annotation.gtf
-│   ├── reference.sha256
-│   ├── annotation.sha256
-│   ├── reference_stats.txt
-│   ├── reference_validation.txt
-│   └── tx2gene.tsv
-├── index/
-│   └── salmon_index/
-└── pipeline_info/
-```
-
-Nextflow also generates execution reports, traces, timelines and workflow diagrams.
-
-The downloaded data, indexes and working directories are not stored on GitHub. They are generated when running the workflows.
-
-## 10. Reproducibility
-
-To make our workflows reproducible, we use:
-
-- Docker containers for the bioinformatics tools.
-- Explicit reference accessions and database releases.
-- Fixed versions for important analysis tools.
-- Automatic reference downloads.
-- Checksums and reference consistency checks.
-- A common configuration for both studies.
-- Nextflow reports and execution traces.
-- Small test workflows for independent validation.
-
-## 11. Current progress
-
-- [x] Shared Nextflow configuration
-- [x] Common workflow entry point
-- [x] Pipeline 1 reference preparation and mapping implementation
-- [x] Pipeline 2 transcriptome and annotation download
-- [x] Salmon indexing
-- [x] Transcriptome and annotation consistency validation
-- [x] Automatic tx2gene generation
-- [x] Pipeline 2 reference preparation test
-- [x] Preview of both workflows
-- [ ] Complete integration of the remaining analysis modules
-- [ ] Full execution of both workflows
-- [ ] Comparison with the figures from the original papers
+The quantitative validation reproduces the comparison
+of saved results, not the entire analysis from FASTQ files.
 
 ## Authors
 
-Franck, Firdaous, Klervi and Eloise.
+Eloïse Dubois-Delaloge, Franck Pan, Klervi Inizan
+and Firdaous Elouadi.
 
-Master 2 BIBS-IA - Université Paris-Saclay
-
-2026-2027
+Master 2 BIBS-IA
+Université Paris-Saclay
