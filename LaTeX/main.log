@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.6)  7 DEC 2026 16:16
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.6)  7 DEC 2026 17:00
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1056,28 +1056,28 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
  [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}
 
-]
-<A.png, id=135, 1445.4pt x 813.0375pt>
+{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]
+<A.png, id=138, 1445.4pt x 813.0375pt>
 File: A.png Graphic file (type png)
 <use A.png>
-Package pdftex.def Info: A.png  used on input line 110.
+Package pdftex.def Info: A.png  used on input line 109.
 (pdftex.def)             Requested size: 386.95897pt x 217.66217pt.
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/lmr/m/sc/10'.
 (microtype)             Ignoring protrusion settings for this character.
 LaTeX Font Info:    Font shape `T1/lmr/bx/sc' in size <10> not available
-(Font)              Font shape `T1/lmr/m/sc' tried instead on input line 111.
+(Font)              Font shape `T1/lmr/m/sc' tried instead on input line 110.
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/lmr/m/sc/10'.
 (microtype)             Ignoring protrusion settings for this character.
- [2{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]
+ [2]
 <B.png, id=153, 889.3225pt x 601.24625pt>
 File: B.png Graphic file (type png)
 <use B.png>
-Package pdftex.def Info: B.png  used on input line 138.
+Package pdftex.def Info: B.png  used on input line 137.
 (pdftex.def)             Requested size: 241.84843pt x 163.50378pt.
  [3 <./A.png (PNG copy)> <./B.png (PNG copy)>]
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 157.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 156.
  (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -1088,73 +1088,97 @@ Package microtype Info: Loading generic protrusion settings for font family
 <C.png, id=166, 1144.275pt x 496.85625pt>
 File: C.png Graphic file (type png)
 <use C.png>
-Package pdftex.def Info: C.png  used on input line 184.
+Package pdftex.def Info: C.png  used on input line 183.
 (pdftex.def)             Requested size: 338.58632pt x 147.01862pt.
  [4{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc} <./C.png (PNG copy)>]
 <D.png, id=178, 1025.8325pt x 449.68pt>
 File: D.png Graphic file (type png)
 <use D.png>
-Package pdftex.def Info: D.png  used on input line 259.
+Package pdftex.def Info: D.png  used on input line 258.
 (pdftex.def)             Requested size: 338.58632pt x 148.4223pt.
  [5 <./D.png (PNG copy)>] [6]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9> on input line 340.
+(Font)              <9> on input line 339.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 340.
+(Font)              <6> on input line 339.
 <full1.png, id=197, 1445.4pt x 813.0375pt>
 File: full1.png Graphic file (type png)
 <use full1.png>
-Package pdftex.def Info: full1.png  used on input line 360.
+Package pdftex.def Info: full1.png  used on input line 359.
 (pdftex.def)             Requested size: 483.69687pt x 272.07462pt.
 
-Overfull \hbox (470.19891pt too wide) in paragraph at lines 374--377
+Overfull \hbox (470.19891pt too wide) in paragraph at lines 389--392
 []\T1/lmr/m/n/10 (-20) LAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
  []
 
 [7 <./full1.png (PNG copy)>]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 451.
+(Font)              <8> on input line 469.
  [8{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}]
-Underfull \hbox (badness 3679) in paragraph at lines 612--612
+Underfull \hbox (badness 3679) in paragraph at lines 633--633
 []|\T1/lmr/m/n/8 (+20) Normalisation et im-por-ta-tion des
  []
 
 [9]
-<Venn_Fig2B_EXP05.png, id=230, 843.15pt x 602.25pt>
+<quantitative_validation.pdf, id=232, 803.40103pt x 586.59103pt>
+File: quantitative_validation.pdf Graphic file (type pdf)
+<use quantitative_validation.pdf>
+Package pdftex.def Info: quantitative_validation.pdf  used on input line 708.
+(pdftex.def)             Requested size: 483.69687pt x 353.16566pt.
+ [10]
+<Venn_Fig2B_EXP05.png, id=240, 843.15pt x 602.25pt>
 File: Venn_Fig2B_EXP05.png Graphic file (type png)
 <use Venn_Fig2B_EXP05.png>
-Package pdftex.def Info: Venn_Fig2B_EXP05.png  used on input line 709.
+Package pdftex.def Info: Venn_Fig2B_EXP05.png  used on input line 740.
 (pdftex.def)             Requested size: 270.86906pt x 193.47748pt.
- [10 <./Venn_Fig2B_EXP05.png (PNG copy)>] [11]
-<cmp_confusion.png, id=247, 361.35pt x 325.215pt>
+ [11 <./quantitative_validation.pdf>] [12 <./Venn_Fig2B_EXP05.png (PNG copy)>]
+<cmp_confusion.png, id=273, 361.35pt x 325.215pt>
 File: cmp_confusion.png Graphic file (type png)
 <use cmp_confusion.png>
-Package pdftex.def Info: cmp_confusion.png  used on input line 773.
+Package pdftex.def Info: cmp_confusion.png  used on input line 833.
 (pdftex.def)             Requested size: 483.69687pt x 435.3293pt.
- [12 <./cmp_confusion.png (PNG copy)>] (./main.aux)
+ [13]
+<cmp_counts_delta_cpm.png, id=282, 578.16pt x 361.35pt>
+File: cmp_counts_delta_cpm.png Graphic file (type png)
+<use cmp_counts_delta_cpm.png>
+Package pdftex.def Info: cmp_counts_delta_cpm.png  used on input line 840.
+(pdftex.def)             Requested size: 483.69687pt x 302.30788pt.
+ [14 <./cmp_confusion.png (PNG copy)>]
+<cmp_box_delta.png, id=287, 433.62pt x 361.35pt>
+File: cmp_box_delta.png Graphic file (type png)
+<use cmp_box_delta.png>
+Package pdftex.def Info: cmp_box_delta.png  used on input line 847.
+(pdftex.def)             Requested size: 483.69687pt x 403.09923pt.
+ [15 <./cmp_counts_delta_cpm.png (PNG copy)>]
+<cmp_scatter.png, id=293, 505.89pt x 433.62pt>
+File: cmp_scatter.png Graphic file (type png)
+<use cmp_scatter.png>
+Package pdftex.def Info: cmp_scatter.png  used on input line 854.
+(pdftex.def)             Requested size: 483.69687pt x 414.60312pt.
+ [16 <./cmp_box_delta.png (PNG copy)>] [17 <./cmp_scatter.png (PNG copy)>] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: F07D675277D44094E8FBEC2784D93923;4822.
+(rerunfilecheck)             Checksum: F4329D8DEA0C26B100C50ABEE46EDED2;4822.
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 44013 strings out of 474222
- 973527 string characters out of 5748733
- 1945975 words of memory out of 5000000
- 65330 multiletter control sequences out of 15000+600000
- 669968 words of font info for 210 fonts, out of 8000000 for 9000
+ 44049 strings out of 474222
+ 974466 string characters out of 5748733
+ 1946975 words of memory out of 5000000
+ 65364 multiletter control sequences out of 15000+600000
+ 670005 words of font info for 208 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,12n,101p,1209b,3184s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx9.pfb></usr/share/texmf/fonts/type1/public/lm/lmbxi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmcsc10.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi5.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi7.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi9.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr5.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri12.pfb></usr/share/texmf/fonts/type1/public/lm/lmri8.pfb></usr/share/texmf/fonts/type1/public/lm/lmri9.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy7.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt8.pfb>
-Output written on main.pdf (12 pages, 2930799 bytes).
+ 99i,14n,101p,1209b,3184s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx9.pfb></usr/share/texmf/fonts/type1/public/lm/lmbxi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmcsc10.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi7.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi9.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri12.pfb></usr/share/texmf/fonts/type1/public/lm/lmri8.pfb></usr/share/texmf/fonts/type1/public/lm/lmri9.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt8.pfb>
+Output written on main.pdf (17 pages, 3560941 bytes).
 PDF statistics:
- 396 PDF objects out of 1000 (max. 8388607)
- 311 compressed objects within 4 object streams
- 54 named destinations out of 1000 (max. 500000)
- 60632 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 440 PDF objects out of 1000 (max. 8388607)
+ 342 compressed objects within 4 object streams
+ 62 named destinations out of 1000 (max. 500000)
+ 61164 words of extra memory for PDF output out of 61914 (max. 10000000)
 

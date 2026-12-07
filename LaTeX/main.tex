@@ -25,8 +25,8 @@
 \definecolor{pale}{HTML}{EEF5F5}
 \hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
-\renewcommand{\arraystretch}{1.2}
+\setlength{\parskip}{2pt}
+\renewcommand{\arraystretch}{1.05}
 \pagestyle{fancy}
 \fancyhf{}\fancyhead[L]{\small\textcolor{slate}{REPROHACKATHON : RNA-SEQ}}
 \fancyhead[R]{\small\textcolor{slate}{Rapport d'analyse}}
@@ -48,8 +48,7 @@
 {\small Code et Documentation disponible sur GitHub : \href{https://github.com/firdaouseloua/Reprohackathon/}{Lien du dépôt}.\par}
 \vspace{5mm}\hrule\vspace{5mm}
 
-\tableofcontents 
-\newpage         
+\tableofcontents     
 
 \sect{Introduction}\label{sec:introduction}
 \subsect{Qu'est-ce que la reproductibilité ?}\label{sec:reproductibilité}
@@ -368,8 +367,24 @@ Corrélation de Pearson des log2FC & 0,921 \\
 
 Pour simplifier la comparaison des graphes entre ceux de l'article et ceux
 que nous avons produits, nous avons fait en sorte d'avoir un design le plus
-similaire possible. Pour commencer la comparaison entre les figures \ref{fig:full}
-A. et \ref{fig:full} C., 
+similaire possible. En ce qui concerne le graphe utilisant les gènes liés à la
+traduction, l'article utilisait comme référence une \href{https://www.genome.jp/kegg-bin/get_htext?sao00001.keg}{page KEGG Orthology}.
+Ne précisant pas quels gènes dans cette référence ils ont considérés comme liés à
+la traduction, nous avons décidé d'utiliser les feuilles "09122 Translation" et
+"00970 Aminoacyl-tRNA biosynthesis".
+Pour commencer la comparaison entre les figures \ref{fig:full}
+A. et \ref{fig:full} C., on peut remarquer qu'il reste quelques différences de
+design, notamment sur la légende mais surtout sur le placement des étiquettes
+des quelques gènes ayant bénéficié d'une étiquette de l'article. En revanche,
+malgré les étiquettes à des endroits différents, les points, eux, sont positionnés
+similairement sur le graphe du papier et le nôtre. On peut remarquer également qu'il
+semblerait que nous avons obtenu un nombre similaire de gènes significatifs
+pour le log2FC négatif alors qu'il semble en manquer une grande quantité pour le
+log2FC positif. Cette différence vient possiblement de la différence de sélection
+des gènes liés à la traduction.
+Ensuite, dans le cas des figures \ref{fig:full} B. et \ref{fig:full} D., la
+forme des nuages de points sont très similaires. De plus, 
+
 
 LAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 Comment on a choisi le translation
@@ -385,19 +400,22 @@ l'influence de ces paramètres sur les résultats obtenus.
 
 Pour comparer nos résultats à ceux de l'article, nous avons
 considéré les quatre catégories principales de DETs :
-les transcrits surexprimés et sous-exprimés à J11 et J33.
+les transcrits surexprimés et sous-exprimés à J11 et J33. Pour chaque catégorie $i$, $N_i^{\mathrm{article}}$
+désigne le nombre de DETs publié et
+$N_i^{\mathrm{repro}}$ le nombre obtenu lors de
+notre reproduction.
 
 Nous avons utilisé deux mesures d'erreur complémentaires.
 La première étant la moyenne des erreurs relatives
 absolues (MAPE, \textit{Mean Absolute Percentage Error}) :
 
-$
+\[
 E_{\mathrm{moy}} =
 \frac{100}{4}
 \sum_{i=1}^{4}
 \frac{|N_i^{\mathrm{repro}}-N_i^{\mathrm{article}}|}
 {N_i^{\mathrm{article}}}.
-$
+\]
 
 Cette mesure accorde la même importance aux quatre catégories, quel que soit le nombre de transcrits qu'elles contiennent. 
 Une différence de quelques transcrits dans une petite catégorie peut donc fortement augmenter l'erreur.
@@ -405,13 +423,13 @@ Une différence de quelques transcrits dans une petite catégorie peut donc fort
 Nous avons donc également calculé une erreur relative globale,
 pondérée par les effectifs de l'article :
 
-$
+\[
 E_{\mathrm{glob}} =
 100 \times
 \frac{\sum_{i=1}^{4}
 |N_i^{\mathrm{repro}}-N_i^{\mathrm{article}}|}
 {\sum_{i=1}^{4}N_i^{\mathrm{article}}}.
-$
+\]
 
 Cette seconde mesure permet d'évaluer l'écart total des
 effectifs sans que les surestimations et les sous-estimations
@@ -526,11 +544,14 @@ de la méthode d'importation des comptages et des paramètres de \texttt{DESeq2}
 
 \subsubsection{Analyse de sensibilité et choix de la configuration finale}
 
-En complément des tests sur les arguments de Salmon, nous avons
-mené une reproduction indépendante afin d'étudier les autres
-paramètres non précisés dans l'article. Notre analyse initiale,
-réalisée avec un modèle global sur les douze échantillons,
-présentait une erreur globale de 9,11\,\%.
+Les premiers tests portaient principalement sur les arguments
+de Salmon et le choix du modèle statistique. Nous avons ensuite
+réalisé une reproduction indépendante, en nous rapprochant
+davantage de la référence et de l'environnement logiciel
+décrits dans l'article, tout en étudiant différentes méthodes
+de normalisation et d'analyse différentielle. Notre configuration initiale, utilisant un modèle global
+sur les douze échantillons, présentait une erreur globale
+de 9,12\,\%.
 
 Nous avons organisé cette étude en 13 étapes expérimentales
 (EXP01 à EXP13). Certaines visent à améliorer la concordance
@@ -618,20 +639,51 @@ indépendamment les facteurs de normalisation et les dispersions
 observée dans les expériences du tableau~\ref{tab:salmon_params}.
 
 À partir des mêmes quantifications, importer directement les comptages, sans correction par la longueur effective,
- fait passer l'indice de Jaccard moyen de 95,13\,\% à 98,45\,\% et l'erreur globale de 0,63\,\% à 0,43\,\%.
+fait passer l'indice de Jaccard moyen de 95,13\,\% à 98,45\,\% et l'erreur globale de 0,63\,\% à 0,43\,\%.
 
-Nous avons finalement retenu EXP05, qui utilise Salmon 1.2.0
-avec un index transcriptomique de k-mers de 31 bases, sans decoys
-ni correction explicite des biais GC et de séquence.
-La quantification est réalisée en paired-end avec
-\texttt{-l A} et \texttt{-p 8}.
+La configuration finale EXP05 regroupe les paramètres retenus
+à l'issue de nos différentes expériences
+(Tableau~\ref{tab:exp05_config}).
 
-L'analyse différentielle est effectuée sous R 3.6.1,
-DESeq2 1.26.0 et tximport 1.14.2, avec deux modèles indépendants,
-sans pré-filtrage ni shrinkage. La normalisation par les facteurs
-de taille, le filtrage indépendant et le filtre de Cook sont
-conservés. Les DETs sont sélectionnés selon les critères
-$p_{\mathrm{adj}} < 0{,}05$ et $|\log_2FC| > 1{,}5$.
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Configuration finale retenue pour la reproduction EXP05.}
+\label{tab:exp05_config}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Paramètre & Configuration EXP05 \\
+\midrule
+Référence & Transcriptome murin Ensembl Release 100 (GRCm38) \\
+Prétraitement & Lectures déjà nettoyées, pas de second trimming \\
+Salmon & Version 1.2.0 \\
+Index & \texttt{-k 31 -p 4}, sans decoys \\
+Quantification & Paired-end, \texttt{-l A -p 8} \\
+Correction des biais & Sans \texttt{--gcBias} ni \texttt{--seqBias} \\
+Validation des alignements & Comportement par défaut de Salmon 1.2.0 \\
+Doublons & Gestion par défaut de Salmon \\
+Environnement & R 3.6.1, DESeq2 1.26.0, tximport 1.14.2 \\
+Importation & \texttt{txOut = TRUE}, comptages estimés arrondis \\
+Normalisation & Facteurs de taille, sans length offset \\
+Modèle statistique & Deux modèles séparés J11 et J33,
+\texttt{\textasciitilde{} infection} \\
+Pré-filtrage & Aucun \\
+Filtrage indépendant & Activé, \texttt{alpha = 0.05} \\
+Distance de Cook & Filtre par défaut conservé \\
+Fold changes & Sans beta prior ni shrinkage \\
+Sélection des DETs & $p_{\mathrm{adj}} < 0{,}05$ et
+$|\log_2FC| > 1{,}5$ \\
+\midrule
+\rowcolor{pale}
+\textbf{Erreur globale} & \textbf{0,43\,\%} \\
+\rowcolor{pale}
+\textbf{MAPE} & \textbf{1,28\,\%} \\
+\rowcolor{pale}
+\textbf{Jaccard moyen} & \textbf{98,45\,\%} \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 EXP05 a été préférée à EXP04 car son environnement logiciel
 est plus cohérent avec la version mentionnée dans l'article
@@ -646,63 +698,42 @@ et l'environnement statistique peuvent également différer.
 \subsubsection{Comparaison quantitative avec l'article}
 
 Avec EXP05, nous obtenons 945 DETs à J11 contre 936 dans
-l'article, et 2077 DETs à J33 contre 2081.
+l'article, et 2077 DETs à J33 contre 2081. La somme des
+écarts absolus entre les quatre effectifs est de 13,
+pour 3017 occurrences publiées. L'erreur globale est
+donc de 0,43\,\%, contre une MAPE de 1,28\,\%.
 
-La somme des écarts absolus sur les quatre catégories est
-de seulement 13 transcrits, pour un total de 3017 occurrences
-publiées. Cela correspond à une erreur globale de
-0,43\,\%, contre une erreur relative moyenne de 1,28\,\%.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{quantitative_validation.pdf}
+    \caption{Comparaison quantitative avec les résultats publiés.
+    \textbf{A.} Effectifs de DETs obtenus avec les différentes
+    configurations.
+    \textbf{B.} Comparaison des deux mesures d'erreur.
+    \textbf{C.} Évolution de l'erreur globale au cours des
+    principales expériences.
+    \textbf{D.} Similarité de Jaccard par catégorie pour EXP05.}
+    \label{fig:quantitative_validation}
+\end{figure}
 
-Au-delà des effectifs, nous retrouvons 3005 des 3017 occurrences
-publiées avec la même direction de régulation, soit un rappel
-de 99,60\,\%. Nous obtenons une précision de 99,44\,\%
+Au-delà des effectifs, nous retrouvons 3005 des 3017
+occurrences publiées avec la même direction de régulation,
+contre 12 manquantes et 17 supplémentaires.
+La similarité moyenne de Jaccard atteint 98,45\,\%,
+avec une précision de 99,44\,\%, un rappel de 99,60\,\%
 et un F1-score de 99,52\,\%.
 
-\begin{table}[H]
-\centering
-\small
-\caption{Comparaison des identifiants des DETs obtenus avec
-EXP05 et ceux du tableau supplémentaire de l'article.}
-\label{tab:gondii_results}
-\begin{tabular}{lrrrrr}
-\toprule
-Catégorie & Article & EXP05 & Communs & Manquants
-& Jaccard (\%) \\
-\midrule
-J11 UP & 789 & 795 & 787 & 2 & 98,75 \\
-J11 DOWN & 147 & 150 & 147 & 0 & 98,00 \\
-J33 UP & 1908 & 1908 & 1902 & 6 & 99,37 \\
-J33 DOWN & 173 & 169 & 169 & 4 & 97,69 \\
-\midrule
-Total & 3017 & 3022 & 3005 & 12 & -- \\
-\bottomrule
-\end{tabular}
-\end{table}
+La figure~\ref{fig:quantitative_validation} montre que
+la configuration EXP05 présente une erreur plus faible
+que les autres configurations comparées, quelle que soit
+la mesure d'erreur utilisée.
 
-La similarité moyenne de Jaccard est de 98,45\,\%.
-Cette comparaison est importante car obtenir le même nombre
-de DETs ne signifie pas nécessairement retrouver les mêmes
-transcrits. Par exemple, à J33, nous obtenons exactement
-1908 transcrits surexprimés, mais six identifiants diffèrent
-de ceux de l'article.
-
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=\linewidth]{quantitative_validation.pdf}
-%     \caption{Validation quantitative de la reproduction.
-%     (A) Comparaison des effectifs de DETs.
-%     (B) Comparaison des deux mesures d'erreur.
-%     (C) Évolution de l'erreur globale au cours des
-%     principales étapes expérimentales.
-%     (D) Similarité de Jaccard par catégorie pour EXP05.}
-%     \label{fig:quantitative_validation}
-% \end{figure}
-
-Les métriques obtenues pour EXP05 ont été recalculées
-sur une nouvelle machine virtuelle à partir des fichiers
-de résultats sauvegardés sur GitHub. Nous retrouvons
-les mêmes valeurs, ce qui confirme la reproductibilité
-de notre procédure de validation quantitative.
+Les métriques et les graphiques ont été régénérés sur
+une nouvelle machine virtuelle à partir des résultats
+sauvegardés sur GitHub. Les mêmes valeurs ont été retrouvées,
+ce qui confirme la reproductibilité de notre procédure
+de validation quantitative. Le script Python et ses
+dépendances sont également fournis dans le dépôt.
 
 \begin{figure}[H]
     \centering
@@ -722,11 +753,12 @@ Nous retrouvons également 620 transcrits surexprimés communs
 aux deux phases, contre 618 dans l'article, et 5 transcrits
 sous-exprimés communs, contre 6.
 
-Malgré une erreur globale inférieure à 1\,\%, certaines
-catégories présentent encore des écarts relatifs supérieurs
-à ce seuil. C'est notamment le cas des transcrits
-sous-exprimés communs, pour lesquels une différence
-d'un seul transcrit représente une erreur de 16,67\,\%.
+Malgré une erreur globale inférieure à 1\,\%, seules cinq
+des huit catégories et intersections comparées dans le
+diagramme de Venn respectent individuellement ce seuil.
+En particulier, pour les transcrits sous-exprimés communs,
+un écart d'un seul transcrit représente une erreur
+relative de 16,67\,\%.
 
 Enfin, la comparaison des log2FC sur les DETs significatifs
 communs donne des corrélations de Pearson de 0,999997
@@ -757,8 +789,37 @@ numériques. L'effet de cette variabilité sur l'analyse
 différentielle complète n'a cependant pas été évalué.
 
 \sect{Conclusion}
+Cette étude visait à évaluer la reproductibilité de deux analyses RNA-seq publiées à partir des seules informations 
+disponibles dans les articles et leurs dépôts de données. Dans les deux cas, nous avons retrouvé les conclusions 
+principales des auteurs, mais pas à l'identique, et les écarts s'expliquent surtout par des informations manquantes 
+ou ambiguës.
 
-\newpage
+Pour l'article \textit{S. aureus}, la méthode était suffisamment détaillée pour que notre pipeline Nextflow retrouve 
+1~350 DEGs en commun avec l'article, dont 99,1\,\% avec la même direction de régulation, et une forte corrélation de Spearman
+sur les log2FC. Les écarts restants (12 gènes inversement régulés, gènes proches du seuil) semblent liés à des 
+ différences de comptages, sans que nous ayons pu en identifier la cause avec certitude.
+
+Pour l'article \textit{T. gondii}, les paramètres de quantification et d'analyse différentielle étaient peu précisés. 
+Notre analyse de sensibilité montre que ces choix pèsent fortement: séparer les modèles statistiques par stade a fait 
+chuter l'erreur globale de 9,11\,\% à 0,76\,\%, et l'importation directe des comptages l'a encore réduite. La configuration 
+finale (EXP05) obtient 945 DETs à J11 et 2~077 à J33, contre 936 et 2~081 dans l'article, avec une erreur globale de 
+0,43\,\% et un indice de Jaccard moyen de 98,45\,\%.
+
+Notre travail comporte des limites : l'effet des \textit{decoys} n'a pas été isolé, certaines configurations diffèrent sur 
+plusieurs paramètres à la fois, et la variabilité de \texttt{Salmon} (EXP13) n'a pas été propagée jusqu'à l'analyse 
+différentielle.
+La validation quantitative d'EXP05 a été reproduite sur
+une nouvelle machine à partir des résultats sauvegardés.
+En revanche, son intégration complète au pipeline Nextflow
+collectif reste à valider.
+
+Ces résultats montrent que la disponibilité des données
+ne suffit pas à garantir la reproductibilité d'une analyse.
+La documentation des paramètres, des références et des
+versions logicielles est également essentielle. C'est pourquoi nous mettons à disposition sur GitHub nos 
+pipelines Nextflow, nos images Docker et nos scripts de validation, afin que notre analyse puisse être reproduite par 
+une personne tierce.
+
 \printbibliography[heading=bibintoc, title={Bibliographie}]
 
 \appendix
@@ -767,12 +828,33 @@ différentielle complète n'a cependant pas été évalué.
 \setcounter{figure}{0}
 \renewcommand{\thefigure}{\arabic{figure}}
 
-\subsubsection*{Matrice de confusion}
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{cmp_confusion.png}
-    \caption{Matrice de confusion des DEGs \textit{S. aureus}}
+    \caption{Matrice de confusion des DEGs identifié par rapport à celle du papier}
     \label{ann:cmp_confusion}
 \end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{cmp_counts_delta_cpm.png}
+    \caption{Boxplot de comparaison CPM}
+    \label{ann:cmp_comparaison_cpm}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{cmp_box_delta.png}
+    \caption{Boxplot des Log2FC}
+    \label{ann:scatterplot}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{cmp_scatter.png}
+    \caption{Boxplot: Log2FC}
+    \label{ann:scatterplo}
+\end{figure}
+
 
 \end{document}

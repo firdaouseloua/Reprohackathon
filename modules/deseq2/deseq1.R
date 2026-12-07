@@ -80,7 +80,8 @@ plot1$is_aars <- rownames(plot1) %in% aars_ids
 labeled <- c(SAOUHSC_02489 = "infA", SAOUHSC_01246 = "infB", SAOUHSC_01786 = "infC",
              SAOUHSC_01234 = "tsf",  SAOUHSC_01236 = "frr",  SAOUHSC_00475 = "pth")
 lab <- data.frame(
-  id   = names(labeled), gene = unname(labeled))
+  id   = names(labeled), gene = unname(labeled),
+  stringsAsFactors = FALSE)
 lab <- lab[lab$id %in% rownames(plot1), ]
 lab$x <- log2(plot1[lab$id, "baseMean"])
 lab$y <- plot1[lab$id, "log2FoldChange"]
@@ -207,7 +208,7 @@ plot3 <- ggplot(df, aes(paper, mine)) +
 
 ggsave(
   filename = "comparison.png",
-  plot = p2,
+  plot = plot3,
   width = 7,
   height = 5,
   dpi = 300
