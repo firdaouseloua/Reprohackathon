@@ -49,7 +49,7 @@
 \vspace{5mm}\hrule\vspace{5mm}
 
 \tableofcontents     
-
+\newpage
 \sect{Introduction}\label{sec:introduction}
 \subsect{Qu'est-ce que la reproductibilité ?}\label{sec:reproductibilité}
 
@@ -329,10 +329,10 @@ erroné qui s'avère être un désaccord bénin, probablement dû a une valeur d
 et ceux du papier avec un écart médian de 0.1 pour les gènes correctement classés et un écart plus grand de 0.4 pour les mal classés.\par
 
 On remarque pour autant 12 gènes inversement régulés. En investigant ces 12 gènes inversement régulés, on remarque que nos comptages 
-sont, pour ces 12 gènes, bien inférieurs par rapport à ceux du papier (Figure Boxplot). En comparant nos comptages normalisés par 
+sont, pour ces 12 gènes, bien inférieurs par rapport à ceux du papier (Annexe \ref{ann:cmp_comparaison_cpm}). En comparant nos comptages normalisés par 
 la profondeur de séquençage (\textit{Counts Per Million}), on peut remarquer que la grande majorité de nos comptages pour 
 chaque gène ont effectivement une médiane à 0 par rapport à celle du papier, ce qui signifie que nous parvenons, dans la 
-majorité des cas, à retrouver les mêmes valeurs d'expression que l'étude de référence, à l'exception de quelques gènes spécifiques. 
+majorité des cas, à retrouver les mêmes valeurs d'expression que l'étude de référence, à l'exception de quelques gènes spécifiques (Annexe \ref{ann:boxplotlog2fc}). 
 
 \begin{table}[H]
 \centering
@@ -356,7 +356,7 @@ Corrélation de Pearson des log2FC & 0,921 \\
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{full1.png}
+    \includegraphics[width=\textwidth]{full.png}
     \caption{Graphes de l'article à côté des nôtres.
     A. MA-plot des gènes liés à la traduction venant de l'article \textit{T. gondii}.
     B. MA-plot des données RNA-seq complètes venant de l'article \textit{T. gondii}.
@@ -381,14 +381,15 @@ similairement sur le graphe du papier et le nôtre. On peut remarquer également
 semblerait que nous avons obtenu un nombre similaire de gènes significatifs
 pour le log2FC négatif alors qu'il semble en manquer une grande quantité pour le
 log2FC positif. Cette différence vient possiblement de la différence de sélection
-des gènes liés à la traduction.
+des gènes liés à la traduction, mais aussi d'un manque de détection de certains gènes.
 Ensuite, dans le cas des figures \ref{fig:full} B. et \ref{fig:full} D., la
-forme des nuages de points sont très similaires. De plus, 
-
-
-LAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-Comment on a choisi le translation
-+ on a tout fait pour avoir un design de graphe similaire à l'article pour comparer plus facilement
+forme des nuages de points sont très similaires. De plus, le nombre de gènes
+significatifs semble plus proche que la comparaison des deux autres figures,
+même si le nuage rouge de notre figure est tout de même un peu plus
+clairsemé que celui de l'article, ce qui rejoint l'hypothèse d'un manque de
+détection de la significativité de certains gènes dans notre analyse par rapport
+à la leur. Toutefois, notre analyse a obtenu 1486 DEGs (713 up et 773 down), valeurs
+proches de celles de l'article : 1477 DEGs dont 710 up et 767 down.
 
 \subsect{Sur l'analyse de \textit{T. gondii}}\label{Resultat_gondii}
 
@@ -586,7 +587,7 @@ Exp. & Objectif & Résultat principal \\
 & Évaluation de la concordance des identifiants. \\
 
 02 & Séparation des modèles J11 et J33
-& Réduction de l'erreur globale de 9,11 à 0,76\,\%. \\
+& Réduction de l'erreur globale de 9,12 à 0,76\,\%. \\
 
 03 & Normalisation et importation des comptages
 & Meilleure concordance avec les comptages directs,
@@ -648,6 +649,7 @@ La configuration finale EXP05 regroupe les paramètres retenus
 \begin{table}[H]
 \centering
 \footnotesize
+\renewcommand{\arraystretch}{1.1}
 \caption{Configuration finale retenue pour la reproduction EXP05.}
 \label{tab:exp05_config}
 \setlength{\tabcolsep}{4pt}
@@ -664,12 +666,14 @@ Correction des biais & Sans \texttt{--gcBias} ni \texttt{--seqBias} \\
 Validation des alignements & Comportement par défaut de Salmon 1.2.0 \\
 Doublons & Gestion par défaut de Salmon \\
 Environnement & R 3.6.1, DESeq2 1.26.0, tximport 1.14.2 \\
-Importation & \texttt{txOut = TRUE}, comptages estimés arrondis \\
-Normalisation & Facteurs de taille, sans length offset \\
-Modèle statistique & Deux modèles séparés J11 et J33,
-\texttt{\textasciitilde{} infection} \\
+Importation & \texttt{txOut = TRUE}, comptages estimés
+(\texttt{NumReads}) arrondis \\
+Normalisation & Facteurs de taille DESeq2,
+sans correction par la longueur effective \\
+Modèle statistique & Deux modèles indépendants, un pour J11
+et un pour J33 (\texttt{\textasciitilde{} infection}) \\
 Pré-filtrage & Aucun \\
-Filtrage indépendant & Activé, \texttt{alpha = 0.05} \\
+Filtrage indépendant & Activé (\texttt{alpha = 0.05}) \\
 Distance de Cook & Filtre par défaut conservé \\
 Fold changes & Sans beta prior ni shrinkage \\
 Sélection des DETs & $p_{\mathrm{adj}} < 0{,}05$ et
@@ -686,14 +690,15 @@ $|\log_2FC| > 1{,}5$ \\
 \end{table}
 
 EXP05 a été préférée à EXP04 car son environnement logiciel
-est plus cohérent avec la version mentionnée dans l'article
-et son erreur globale est légèrement plus faible, malgré
-un Jaccard très proche.
+est plus cohérent avec les informations disponibles dans
+l'article. Elle présente également une erreur globale
+légèrement plus faible, pour un indice de Jaccard très proche.
 
-Les différences avec les autres configurations ne peuvent
-cependant pas être attribuées uniquement aux arguments de
-Salmon, puisque la référence, l'importation des comptages
-et l'environnement statistique peuvent également différer.
+Les différences observées avec les autres configurations
+ne peuvent cependant pas être attribuées uniquement aux
+arguments de Salmon, car la référence utilisée, la méthode
+d'importation des comptages et l'environnement statistique
+peuvent également différer selon les expériences.
 
 \subsubsection{Comparaison quantitative avec l'article}
 
@@ -705,7 +710,7 @@ donc de 0,43\,\%, contre une MAPE de 1,28\,\%.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{quantitative_validation.pdf}
+    \includegraphics[width=0.7\linewidth]{quantitative_validation.pdf}
     \caption{Comparaison quantitative avec les résultats publiés.
     \textbf{A.} Effectifs de DETs obtenus avec les différentes
     configurations.
@@ -801,7 +806,7 @@ sur les log2FC. Les écarts restants (12 gènes inversement régulés, gènes pr
 
 Pour l'article \textit{T. gondii}, les paramètres de quantification et d'analyse différentielle étaient peu précisés. 
 Notre analyse de sensibilité montre que ces choix pèsent fortement: séparer les modèles statistiques par stade a fait 
-chuter l'erreur globale de 9,11\,\% à 0,76\,\%, et l'importation directe des comptages l'a encore réduite. La configuration 
+chuter l'erreur globale de 9,12\,\% à 0,76\,\%, et l'importation directe des comptages l'a encore réduite. La configuration 
 finale (EXP05) obtient 945 DETs à J11 et 2~077 à J33, contre 936 et 2~081 dans l'article, avec une erreur globale de 
 0,43\,\% et un indice de Jaccard moyen de 98,45\,\%.
 
@@ -820,6 +825,8 @@ versions logicielles est également essentielle. C'est pourquoi nous mettons à 
 pipelines Nextflow, nos images Docker et nos scripts de validation, afin que notre analyse puisse être reproduite par 
 une personne tierce.
 
+\newpage
+
 \printbibliography[heading=bibintoc, title={Bibliographie}]
 
 \appendix
@@ -830,7 +837,7 @@ une personne tierce.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{cmp_confusion.png}
+    \includegraphics[width=0.7\textwidth]{cmp_confusion.png}
     \caption{Matrice de confusion des DEGs identifié par rapport à celle du papier}
     \label{ann:cmp_confusion}
 \end{figure}
@@ -844,14 +851,14 @@ une personne tierce.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{cmp_box_delta.png}
+    \includegraphics[width=0.7\textwidth]{cmp_box_delta.png}
     \caption{Boxplot des Log2FC}
-    \label{ann:scatterplot}
+    \label{ann:boxplotlog2fc}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{cmp_scatter.png}
+    \includegraphics[width=0.8\textwidth]{cmp_scatter.png}
     \caption{Boxplot: Log2FC}
     \label{ann:scatterplo}
 \end{figure}
