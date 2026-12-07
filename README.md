@@ -128,7 +128,7 @@ cd Reprohackathon
 nextflow run main.nf \
     --study_accession PRJNA586837 \
     --outdir results/pipeline1 \
-    --cpus 8 \
+    --cpus 8 
 ```
 
 ### Pipeline 2 : T. gondii
@@ -137,7 +137,7 @@ nextflow run main.nf \
 nextflow run main.nf \
     --study_accession PRJNA483261 \
     --outdir results/pipeline2 \
-    --cpus 8 \
+    --cpus 8 
 ```
 
 ### Execution parameters
