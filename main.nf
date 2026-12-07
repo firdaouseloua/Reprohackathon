@@ -46,7 +46,7 @@ workflow {
                      BOWTIE_ALIGN.out.bam)
 
         def r_script   = file("${projectDir}/modules/deseq2/deseq1.R", checkIfExists: true)
-        def counts     = FEATURECOUNT.out.count_file.collect()
+        def counts     = FEATURECOUNT.out.count_file.map { meta, sf -> sf }.collect()
         def references = REF_GENOME_AUREUS.out.annotation.mix(REF_GENOME_AUREUS.out.kegg).collect()
         def paper_gz   = file(params.paper_url)
 
