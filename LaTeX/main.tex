@@ -326,13 +326,13 @@ l'article. Parmis nos DEGs, nous possédons 1350 DEGs en commun avec 99,1\% simi
 -> upregulated/downregulated dans nos résultats)\ref{tab:deseq21}. Nous avons 2460 gènes bien classés et 258 gènes avec un classement 
 erroné qui s'avère être un désaccord bénin, probablement dû a une valeur de p-value ajustée proche du seuil $padj = 0.05$
 (Annexe \ref{ann:cmp_confusion}). On retrouve cette conclusion dans la représentation en boxplot des écarts de log2FC entre nos résultats
-et ceux du papier avec un écart médian de 0.1 pour les gènes correctement classés et un écart plus grand de 0.4 pour les mal classés.\par
+et ceux du papier avec un écart médian de 0.1 pour les gènes correctement classés et un écart plus grand de 0.4 pour les mal classés (Annexe \ref{ann:boxplotlog2fc}).\par
 
 On remarque pour autant 12 gènes inversement régulés. En investigant ces 12 gènes inversement régulés, on remarque que nos comptages 
-sont, pour ces 12 gènes, bien inférieurs par rapport à ceux du papier (Annexe \ref{ann:cmp_comparaison_cpm}). En comparant nos comptages normalisés par 
+sont, pour ces 12 gènes, bien inférieurs par rapport à ceux du papier. En comparant nos comptages normalisés par 
 la profondeur de séquençage (\textit{Counts Per Million}), on peut remarquer que la grande majorité de nos comptages pour 
 chaque gène ont effectivement une médiane à 0 par rapport à celle du papier, ce qui signifie que nous parvenons, dans la 
-majorité des cas, à retrouver les mêmes valeurs d'expression que l'étude de référence, à l'exception de quelques gènes spécifiques (Annexe \ref{ann:boxplotlog2fc}). 
+majorité des cas, à retrouver les mêmes valeurs d'expression que l'étude de référence, à l'exception de quelques gènes spécifiques (Annexe \ref{ann:cmp_comparaison_cpm}). 
 
 \begin{table}[H]
 \centering
