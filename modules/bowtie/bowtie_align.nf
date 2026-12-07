@@ -3,7 +3,6 @@ process BOWTIE_ALIGN {
     tag "${metadata.new_name}"
     cpus { Math.min(8, params.cpus as int) }
     container 'ottarein/samtools-bowtie:0.12.7'
-    publishDir "${params.outdir}/bw_mapping", mode: 'copy'
 
     input:
     path index_dir
