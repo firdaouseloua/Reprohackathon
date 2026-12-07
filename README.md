@@ -1,6 +1,6 @@
-# Reprohackathon – RNA-seq reproducibility
+# Reprohackathon : RNA-seq reproducibility
 
-Master 2 BIBS-IA – Université Paris-Saclay – 2026/2027
+Master 2 BIBS-IA | Université Paris-Saclay | 2026/2027
 
 ## 1. Project objectives
 
@@ -74,7 +74,7 @@ git clone https://github.com/firdaouseloua/Reprohackathon.git
 cd Reprohackathon
 ```
 
-### Pipeline 1 – S. aureus
+### Pipeline 1 : S. aureus
 
 ```bash
 nextflow run main.nf \
@@ -96,7 +96,7 @@ Main analysis steps:
 Differential expression analysis and MA-plot generation
 are additional downstream analysis steps.
 
-### Pipeline 2 – T. gondii
+### Pipeline 2 : T. gondii
 
 ```bash
 nextflow run main.nf \
@@ -130,7 +130,7 @@ are already trimmed.
 
 ## 6. Reproduction results
 
-### Pipeline 1 – S. aureus
+### Pipeline 1 : S. aureus
 
 The supplementary results of the article were used
 as the reference for quantitative comparison.
@@ -149,7 +149,7 @@ as the reference for quantitative comparison.
 The control replicate R3 showed a lower mapping rate
 than the other samples (36.05%).
 
-### Pipeline 2 – T. gondii
+### Pipeline 2 : T. gondii
 
 Several Salmon parameter combinations and statistical
 models were compared.
@@ -166,7 +166,7 @@ including sensitivity analyses and diagnostic tests.
 
 The selected configuration is called EXP05.
 
-## 7. Independent reproduction – EXP05
+## 7. Independent reproduction : EXP05
 
 | Parameter | Selected configuration |
 |---|---|
