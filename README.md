@@ -129,7 +129,6 @@ nextflow run main.nf \
     --study_accession PRJNA586837 \
     --outdir results/pipeline1 \
     --cpus 8 \
-    -resume
 ```
 
 ### Pipeline 2 : T. gondii
@@ -139,7 +138,6 @@ nextflow run main.nf \
     --study_accession PRJNA483261 \
     --outdir results/pipeline2 \
     --cpus 8 \
-    -resume
 ```
 
 ### Execution parameters
@@ -149,7 +147,7 @@ nextflow run main.nf \
 | `--study_accession` | Selects the study and corresponding workflow |
 | `--outdir` | Output directory |
 | `--cpus` | Available CPU resources |
-| `-resume` | Reuses previously completed processes |
+| `-resume` | Automatically reuses previously completed processes; always on by default in the config |
 
 The number of CPUs can be adjusted according to the available
 computational resources.
