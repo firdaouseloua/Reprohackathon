@@ -94,3 +94,76 @@ available in plots/pipeline2_final/.
 
 The plotting script reads existing results without
 rerunning Salmon or DESeq2.
+
+## Reproducing EXP05
+
+### Requirements
+
+- Linux or WSL2
+- Docker and Git
+- Java 21
+- Nextflow 26.10.5
+- Sufficient memory and disk space
+
+### Clone the repository
+
+    git clone -b firdaous-exp05-reproducible https://github.com/firdaouseloua/Reprohackathon.git
+    cd Reprohackathon
+
+### Full reproduction
+
+    bash experiments/pipeline2/reproduction_1pct/run_exp05.sh full
+
+### Reproduction from existing Salmon quantifications
+
+Place the 12 compatible *_quant.sf files in:
+
+    results/pipeline2_article_baseline/quantification/
+
+Then run:
+
+    bash experiments/pipeline2/reproduction_1pct/run_exp05.sh stats-only
+
+### Historical environment
+
+- R 3.6.1
+- DESeq2 1.26.0
+- tximport 1.14.2
+- Salmon 1.2.0
+- Ensembl Release 100
+- K-mer size 31
+- No additional trimming
+
+EXP05 reuses exp04_diagnostic.R in the historical
+Bioconductor 3.10 environment.
+
+Both offset and no_offset methods are computed.
+The retained configuration is no_offset.
+Standard DESeq2 normalization remains enabled.
+
+### Output directory
+
+    results/pipeline2_reproduction_1pct/bioc310/
+
+### Expected historical results
+
+| Category | EXP05 |
+|---|---:|
+| D11 UP | 795 |
+| D11 DOWN | 150 |
+| D33 UP | 1908 |
+| D33 DOWN | 169 |
+| Shared UP | 620 |
+| Shared DOWN | 5 |
+| UP to DOWN | 2 |
+| DOWN to UP | 2 |
+
+- Overall count error: 0.4309%
+- Mean Jaccard similarity: 98.45%
+
+### Validation status
+
+The historical R environment has been restored and verified.
+The Nextflow workflow has passed syntax validation.
+An independent end-to-end rerun is in progress.
+The values above are historical validation targets.

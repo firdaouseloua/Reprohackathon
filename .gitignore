@@ -9,3 +9,9 @@ rstudio
 env/
 work/
 results/
+
+# Local EXP05 R library
+experiments/pipeline2/reproduction_1pct/R_libs_bioc310/
+
+# Local EXP05 execution logs
+*.log
