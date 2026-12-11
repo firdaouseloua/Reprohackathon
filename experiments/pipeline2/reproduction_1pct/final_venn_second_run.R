@@ -37,9 +37,9 @@ chronic_down <- d33$transcript[
 
 sets <- list(
   Acute_upregulated     = acute_up,
+  Acute_downregulated   = acute_down,
   Chronic_upregulated   = chronic_up,
-  Chronic_downregulated = chronic_down,
-  Acute_downregulated   = acute_down
+  Chronic_downregulated = chronic_down
 )
 
 # Silence repetitive logging
@@ -57,15 +57,17 @@ grid.draw(venn.diagram(
   x = sets,
   filename = NULL,
   imagetype = "png",
-  col = rep("#000000", 4),
-  fill = c("#9fd3f2", "#f4c2c2", "#98e6a8", "#ece68a"),
-  alpha = 0.6,
-  cex = 1.8,
-  cat.cex = 1.2,
-  cat.col = rep("black", 4),
-  cat.pos = c(180, 0, 0, 180),
-  cat.dist = c(0.08, 0.08, 0.08, 0.08),
-  margin = 0.08
+  col = rep("black", 4),
+fill = c("#9fd3f2", "#ece68a", "#f4c2c2", "#98e6a8"),
+alpha = 0.6,
+cex = 1.8,
+fontfamily = "sans",
+cat.cex = 1.2,
+cat.fontfamily = "sans",
+cat.col = rep("black", 4),
+cat.pos = c(-20, -20, 20, 20),
+cat.dist = rep(0.06, 4),
+margin = 0.12
 ))
 
 grid.text("A", x = unit(0.03, "npc"), y = unit(0.95, "npc"),
@@ -84,15 +86,17 @@ grid.draw(venn.diagram(
   x = sets,
   filename = NULL,
   imagetype = "png",
-  col = rep("#000000", 4),
-  fill = c("#9fd3f2", "#f4c2c2", "#98e6a8", "#ece68a"),
-  alpha = 0.6,
-  cex = 1.2,
-  cat.cex = 1,
-  cat.col = rep("black", 4),
-  cat.pos = c(180, 0, 0, 180),
-  cat.dist = c(0.08, 0.08, 0.08, 0.08),
-  margin = 0.08
+  col = rep("black", 4),
+fill = c("#9fd3f2", "#ece68a", "#f4c2c2", "#98e6a8"),
+alpha = 0.6,
+cex = 1.8,
+fontfamily = "sans",
+cat.cex = 1.2,
+cat.fontfamily = "sans",
+cat.col = rep("black", 4),
+cat.pos = c(-20, -20, 20, 20),
+cat.dist = rep(0.06, 4),
+margin = 0.12
 ))
 
 grid.text("A", x = unit(0.03, "npc"), y = unit(0.95, "npc"),
